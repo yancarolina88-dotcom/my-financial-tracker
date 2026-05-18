@@ -4,11 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Carol's Personal Hub - Finance & Productivity</title>
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Lucide Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
         body {
@@ -34,6 +31,13 @@
             background-color: #E6EDE3; /* Pastel Sage Soft */
             color: #3E4E3B; /* Deep Sage Green */
             font-weight: 600;
+        }
+        /* Highlighted Calendar Date with Events */
+        .calendar-has-event {
+            background-color: #F3EBDD !important;
+            color: #C98A41 !important;
+            font-weight: 700 !important;
+            border: 2px solid #EAD8C2 !important;
         }
     </style>
     <script>
@@ -65,1442 +69,942 @@
 </head>
 <body class="text-sand-800 antialiased min-h-screen flex flex-col md:flex-row">
 
-    <!-- Sidebar Navigation -->
-    <aside class="w-full md:w-64 bg-white border-b md:border-b-0 md:border-r border-sand-200 flex flex-col justify-between shrink-0 z-10">
-        <div class="p-6">
-            <!-- App Logo & Branding (Customizable Username) -->
-            <div class="bg-sand-50 p-4 rounded-2xl border border-sand-200 mb-8">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-sage-500 text-white flex items-center justify-center shrink-0 shadow-sm">
-                        <i data-lucide="user" class="w-5 h-5"></i>
-                    </div>
-                    <div class="min-w-0 flex-1">
-                        <label class="block text-[9px] uppercase tracking-wider text-gray-400 font-bold">Workspace Profile</label>
-                        <input type="text" id="username-input" value="Carol" class="font-bold text-sm text-sage-800 bg-transparent border-b border-dashed border-sand-300 focus:border-sage-500 focus:outline-none w-full py-0.5" oninput="handleUsernameChange(this.value)" title="Click to customize your name">
-                    </div>
+    <aside class="w-full md:w-64 bg-white border-b md:border-b-0 md:border-r border-sand-200 flex flex-col justify-between p-6 shrink-0">
+        <div>
+            <div class="flex items-center space-x-3 mb-8 pb-6 border-b border-sand-100">
+                <div class="w-10 h-10 rounded-full bg-sage-100 text-sage-800 flex items-center justify-center font-bold text-lg">
+                    C
+                </div>
+                <div>
+                    <input type="text" id="profileNameInput" class="font-bold text-base text-sage-800 bg-transparent border-b border-transparent hover:border-sand-300 focus:border-sage-500 focus:outline-none w-36 transition-all" value="Carol" title="Click to rename profile">
+                    <p class="text-xs text-gray-400">Personal Hub Account</p>
                 </div>
             </div>
 
-            <!-- Navigation Links -->
             <nav class="space-y-1">
-                <button onclick="switchTab('dashboard')" id="nav-dashboard" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm transition-all text-gray-600 hover:bg-sand-50 active-tab">
+                <button onclick="switchTab('dashboard')" id="btn-dashboard" class="active-tab w-full flex items-center space-x-3 px-4 py-3 rounded-xl transition-all text-sm text-left">
                     <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
-                    <span>Dashboard</span>
+                    <span>Main Dashboard</span>
                 </button>
-                <button onclick="switchTab('finance')" id="nav-finance" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm transition-all text-gray-600 hover:bg-sand-50">
+                <button onclick="switchTab('finance')" id="btn-finance" class="w-full flex items-center space-x-3 px-4 py-3 rounded-xl transition-all text-sm text-left text-gray-500 hover:bg-sand-50 hover:text-sand-800">
                     <i data-lucide="wallet" class="w-4 h-4"></i>
-                    <span>NTD Finance</span>
+                    <span>NTD Finance Tracker</span>
                 </button>
-                <button onclick="switchTab('planner')" id="nav-planner" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm transition-all text-gray-600 hover:bg-sand-50">
+                <button onclick="switchTab('productivity')" id="btn-productivity" class="w-full flex items-center space-x-3 px-4 py-3 rounded-xl transition-all text-sm text-left text-gray-500 hover:bg-sand-50 hover:text-sand-800">
                     <i data-lucide="calendar" class="w-4 h-4"></i>
-                    <span>Planner & Tasks</span>
+                    <span>Planner & Calendar</span>
                 </button>
-                <button onclick="switchTab('goals')" id="nav-goals" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm transition-all text-gray-600 hover:bg-sand-50">
+                <button onclick="switchTab('goals')" id="btn-goals" class="w-full flex items-center space-x-3 px-4 py-3 rounded-xl transition-all text-sm text-left text-gray-500 hover:bg-sand-50 hover:text-sand-800">
                     <i data-lucide="target" class="w-4 h-4"></i>
-                    <span>Goals & Dreams</span>
+                    <span>Goals & Milestones</span>
                 </button>
             </nav>
         </div>
 
-        <!-- Exchange Rate Summary Footer Widget -->
-        <div class="p-4 m-4 bg-sage-50 rounded-2xl border border-sage-100">
-            <div class="flex items-center justify-between mb-2">
-                <span class="text-xs font-semibold text-sage-800 uppercase tracking-wider">Exchange Rate</span>
-                <span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-medium bg-sage-200 text-sage-800 animate-pulse">Live</span>
-            </div>
-            <div class="flex items-baseline gap-1.5">
-                <span class="text-xs text-gray-500">1 NTD ≈</span>
-                <span id="sidebar-rate-display" class="text-sm font-bold text-sage-900">Rp 495.00</span>
-            </div>
-            <p class="text-[10px] text-gray-400 mt-1">Automatically synced rate</p>
+        <div class="pt-6 border-t border-sand-100 hidden md:block text-center text-xs text-gray-400">
+            System Operational &bull; 2026
         </div>
     </aside>
 
-    <!-- Main Content Panel -->
-    <main class="flex-1 overflow-y-auto h-screen p-4 md:p-8 max-w-6xl mx-auto w-full">
+    <main class="flex-1 p-4 sm:p-8 max-w-7xl mx-auto w-full overflow-y-auto">
         
-        <!-- Interactive Toast Notification -->
-        <div id="toast" class="fixed top-5 right-5 z-50 bg-white border border-sand-200 shadow-lg rounded-2xl p-4 flex items-center gap-3 transition-all transform translate-y-[-100px] opacity-0 pointer-events-none">
-            <div id="toast-icon" class="w-8 h-8 rounded-lg bg-sage-100 text-sage-600 flex items-center justify-center">
-                <i data-lucide="check" class="w-4 h-4"></i>
-            </div>
+        <header class="mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
-                <p id="toast-msg" class="text-sm font-medium text-sand-800">Successfully updated!</p>
+                <h1 class="text-2xl sm:text-3xl font-bold text-sage-900 tracking-tight" id="welcomeHeader">Hello, Carol!</h1>
+                <p class="text-sm text-gray-500">Here is your dynamic overview for today.</p>
             </div>
-        </div>
-
-        <!-- Interactive Expense Breakdown Modal -->
-        <div id="expense-modal" class="fixed inset-0 z-50 bg-sand-900/40 backdrop-blur-sm flex items-center justify-center p-4 opacity-0 pointer-events-none transition-all duration-300">
-            <div class="bg-white rounded-3xl border border-sand-200 shadow-2xl w-full max-w-2xl overflow-hidden max-h-[85vh] flex flex-col transform scale-95 transition-all duration-300" id="expense-modal-content">
-                <!-- Modal Header -->
-                <div class="p-6 border-b border-sand-100 flex justify-between items-center bg-sand-50">
-                    <div>
-                        <h3 class="font-extrabold text-lg text-sage-800 flex items-center gap-2">
-                            <i data-lucide="bar-chart-3" class="w-5 h-5 text-sage-500"></i>
-                            Expenses Analyzer
-                        </h3>
-                        <p class="text-xs text-gray-400 font-medium">Detailed daily & monthly expenditure details</p>
-                    </div>
-                    <button onclick="toggleExpenseModal(false)" class="p-1.5 rounded-xl border border-sand-200 hover:bg-white text-gray-500 hover:text-gray-700 transition">
-                        <i data-lucide="x" class="w-5 h-5"></i>
-                    </button>
-                </div>
-                
-                <!-- Modal Body -->
-                <div class="p-6 overflow-y-auto space-y-6">
-                    <!-- Summary Stats Panel -->
-                    <div class="grid grid-cols-2 gap-4">
-                        <div class="bg-rose-50/50 border border-rose-100 p-4 rounded-2xl">
-                            <span class="text-[10px] uppercase font-bold text-rose-500 tracking-wider">Spent Today</span>
-                            <h4 id="modal-spent-today" class="text-xl font-extrabold text-rose-700 mt-1">NTD 0</h4>
-                            <span id="modal-spent-today-idr" class="text-xs text-rose-500/80 font-semibold block mt-0.5">≈ Rp 0</span>
-                        </div>
-                        <div class="bg-amber-50/50 border border-amber-100 p-4 rounded-2xl">
-                            <span class="text-[10px] uppercase font-bold text-amber-600 tracking-wider">Spent This Month</span>
-                            <h4 id="modal-spent-month" class="text-xl font-extrabold text-amber-800 mt-1">NTD 0</h4>
-                            <span id="modal-spent-month-idr" class="text-xs text-amber-600/80 font-semibold block mt-0.5">≈ Rp 0</span>
-                        </div>
-                    </div>
-
-                    <!-- Daily Expenditure Visualizer (Bar Chart) -->
-                    <div>
-                        <h4 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-3">Daily Spending Distribution (May 2026)</h4>
-                        <div class="bg-sand-50 p-4 rounded-2xl border border-sand-200">
-                            <!-- Chart Bars Wrapper -->
-                            <div id="modal-chart-bars" class="space-y-3">
-                                <!-- Dynamic progress rows injected here -->
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Category Breakdown -->
-                    <div>
-                        <h4 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-3">Spending Category Distribution</h4>
-                        <div id="modal-category-list" class="space-y-2">
-                            <!-- Dynamic category breakdown rows here -->
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Modal Footer -->
-                <div class="p-4 bg-sand-50 border-t border-sand-100 flex justify-between items-center text-[11px] text-gray-400">
-                    <span>Exchange rate: <strong id="modal-rate-stamp">1 NTD = Rp 495</strong></span>
-                    <button onclick="toggleExpenseModal(false)" class="bg-sage-600 hover:bg-sage-700 text-white font-bold px-4 py-2 rounded-xl transition shadow-sm">Close Analyzer</button>
-                </div>
+            <div class="bg-white border border-sand-200 rounded-2xl px-4 py-2.5 shadow-sm flex items-center space-x-3 self-start sm:self-center">
+                <i data-lucide="refresh-cw" class="w-4 h-4 text-sage-500 animate-spin-slow"></i>
+                <span class="text-xs font-medium text-gray-600">Live Rate: <strong class="text-sage-800">1 NTD = <span id="currentRateLabel">554.60</span> IDR</strong></span>
             </div>
-        </div>
+        </header>
 
-        <!-- ============================================= -->
-        <!-- DASHBOARD VIEW -->
-        <!-- ============================================= -->
-        <section id="view-dashboard" class="space-y-6">
-            <header class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                <div>
-                    <h2 class="text-2xl font-extrabold text-sage-800 tracking-tight">Hello, <span id="welcome-username" class="text-sage-600">Carol</span>!</h2>
-                    <p class="text-sm text-gray-500 font-medium">Here is your financial status and plan overview for today.</p>
-                </div>
-                <div class="bg-white px-4 py-2.5 rounded-xl border border-sand-200 flex items-center gap-2.5 text-sm self-start shadow-sm">
-                    <i data-lucide="calendar-days" class="w-4 h-4 text-sage-500"></i>
-                    <span id="current-date-string" class="font-semibold text-gray-700">Monday, May 18, 2026</span>
-                </div>
-            </header>
-
-            <!-- Finance Overview Grid: Fully responsive grid setup to prevent text compression on narrow views -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-6">
-                
-                <!-- Premium Digital Debit-Card styled Balance Box -->
-                <div class="bg-gradient-to-br from-sage-800 to-sage-900 p-5 sm:p-6 rounded-3xl text-white shadow-md relative overflow-hidden flex flex-col justify-between min-h-[160px] min-w-0">
-                    <div class="absolute -right-4 -bottom-4 w-24 h-24 bg-sage-500/10 rounded-full"></div>
-                    <div class="flex justify-between items-start">
-                        <div class="min-w-0">
-                            <span class="text-[10px] sm:text-xs font-semibold text-sage-100 uppercase tracking-widest opacity-80 block truncate">Total Available Balance</span>
-                            <h3 id="dash-balance" class="text-2xl sm:text-3xl font-extrabold mt-2 tracking-tight truncate">NTD 0.00</h3>
+        <section id="tab-dashboard" class="space-y-6">
+            <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+                <div class="bg-gradient-to-br from-sage-800 to-sage-900 rounded-3xl p-6 text-white shadow-md flex flex-col justify-between relative overflow-hidden min-h-[180px]">
+                    <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-sage-600 rounded-full opacity-20 blur-xl"></div>
+                    <div class="flex justify-between items-start z-10">
+                        <div>
+                            <p class="text-xs text-sage-200 uppercase tracking-widest font-medium mb-1">Total Available Balance</p>
+                            <h3 class="text-3xl font-bold tracking-tight" id="dashTotalBalanceNTD">NTD 0</h3>
                         </div>
-                        <div class="w-8 h-8 bg-white/10 rounded-lg flex items-center justify-center text-sage-200 shrink-0">
-                            <i data-lucide="wallet" class="w-4 h-4"></i>
-                        </div>
+                        <span class="bg-sage-700/50 text-sage-100 text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full font-semibold border border-sage-600/30">Main Wallet</span>
                     </div>
-                    <div class="pt-4 border-t border-white/10 flex justify-between items-center gap-2">
-                        <span id="dash-balance-idr" class="text-xs text-sage-100 font-medium opacity-90 truncate">≈ Rp 0</span>
-                        <span class="text-[9px] uppercase tracking-wider bg-white/20 px-2 py-0.5 rounded text-white font-bold shrink-0">NTD Wallet</span>
+                    <div class="border-t border-sage-700/50 pt-4 mt-4 flex justify-between items-center z-10">
+                        <div>
+                            <p class="text-[10px] text-sage-300 uppercase tracking-wider">Equivalent in Rupiah</p>
+                            <p class="text-base font-semibold text-sage-100" id="dashTotalBalanceIDR">Rp 0</p>
+                        </div>
+                        <i data-lucide="credit-card" class="w-5 h-5 text-sage-300 opacity-60"></i>
                     </div>
                 </div>
 
-                <!-- Monthly Spend vs Budget Card -->
-                <div class="bg-white p-5 sm:p-6 rounded-3xl border border-sand-200 shadow-sm flex flex-col justify-between min-h-[160px] min-w-0">
-                    <div>
-                        <div class="flex justify-between items-start gap-2 mb-1">
-                            <div class="min-w-0">
-                                <span class="text-[10px] sm:text-xs font-semibold text-gray-400 uppercase tracking-wider block truncate">Remaining Budget</span>
-                                <h3 id="dash-budget-percent" class="text-xl sm:text-2xl font-extrabold text-sage-800 mt-1 truncate">100% Available</h3>
-                            </div>
-                            <span id="dash-budget-badge" class="px-2 py-0.5 text-[9px] font-bold uppercase rounded bg-emerald-50 text-emerald-700 border border-emerald-100 shrink-0">Safe</span>
+                <div class="bg-white border border-sand-200 rounded-3xl p-6 shadow-sm flex flex-col justify-between">
+                    <div class="flex items-center justify-between mb-3">
+                        <h4 class="text-xs font-bold text-gray-400 uppercase tracking-wider">Quick Converter (NTD &rarr; IDR)</h4>
+                        <i data-lucide="arrow-left-right" class="w-4 h-4 text-gray-400"></i>
+                    </div>
+                    <div class="flex items-center space-x-3 my-auto">
+                        <div class="relative flex-1">
+                            <span class="absolute left-3 top-2.5 text-xs font-semibold text-gray-400">NTD</span>
+                            <input type="number" id="quickNtdInput" value="100" class="w-full bg-sand-50 border border-sand-200 rounded-xl pl-12 pr-3 py-2 text-sm font-semibold text-sand-800 focus:outline-none focus:border-sage-500">
                         </div>
-                        <!-- Progress Bar -->
-                        <div class="w-full bg-sand-100 h-2 rounded-full mt-3 overflow-hidden">
-                            <div id="dash-budget-bar" class="bg-sage-500 h-2 rounded-full transition-all duration-500" style="width: 100%"></div>
+                        <i data-lucide="arrow-right" class="w-4 h-4 text-sage-500"></i>
+                        <div class="relative flex-1">
+                            <span class="absolute left-3 top-2.5 text-xs font-semibold text-gray-400">Rp</span>
+                            <input type="text" id="quickIdrOutput" readonly class="w-full bg-sand-100 border border-sand-200 rounded-xl pl-9 pr-3 py-2 text-sm font-semibold text-gray-500 focus:outline-none">
                         </div>
                     </div>
-                    <div class="flex justify-between text-[10px] sm:text-[11px] text-gray-400 font-medium pt-2 border-t border-sand-100 gap-2">
-                        <span id="dash-total-spent" class="truncate">Spent: NTD 0</span>
-                        <span id="dash-budget-total" class="truncate">Limit: NTD 15,000</span>
+                    <div class="text-[11px] text-gray-400 mt-2 flex items-center justify-between">
+                        <span>Live exchange rate data binding</span>
+                        <button onclick="triggerRateRefresh()" class="hover:text-sage-600 transition-colors"><i data-lucide="refresh-cw" class="w-3 h-3"></i></button>
                     </div>
                 </div>
 
-                <!-- Daily & Monthly Spending Summary Card -->
-                <div class="bg-white p-5 sm:p-6 rounded-3xl border border-sand-200 shadow-sm flex flex-col justify-between min-h-[160px] min-w-0">
-                    <div class="min-w-0">
-                        <div class="flex justify-between items-center mb-2">
-                            <span class="text-[10px] sm:text-xs font-semibold text-gray-400 uppercase tracking-wider block truncate">Expenses Summary</span>
-                            <button onclick="openExpenseSummaryAnalyzer()" class="text-[10px] font-bold text-sage-600 hover:text-sage-800 transition flex items-center gap-1 shrink-0" title="Inspect Detailed Expenditures">
-                                Analyzer <i data-lucide="sparkles" class="w-3 h-3"></i>
-                            </button>
+                <div class="bg-white border border-sand-200 rounded-3xl p-6 shadow-sm flex flex-col justify-between">
+                    <div class="flex items-center justify-between mb-3">
+                        <h4 class="text-xs font-bold text-gray-400 uppercase tracking-wider">Today's Focus</h4>
+                        <button onclick="switchTab('productivity')" class="text-xs text-sage-600 font-medium hover:underline">Manage All &rarr;</button>
+                    </div>
+                    <div class="space-y-2 max-h-[100px] overflow-y-auto pr-1" id="dashAgendaShortlist">
                         </div>
-                        <div class="space-y-2.5">
-                            <div class="flex justify-between items-center gap-2">
-                                <span class="text-[10px] sm:text-[11px] text-gray-500 font-medium truncate">Spent Today</span>
-                                <div class="text-right shrink-0">
-                                    <span id="dash-spent-today" class="text-xs sm:text-sm font-extrabold text-rose-600 block">NTD 0</span>
-                                    <span id="dash-spent-today-idr" class="text-[9px] text-gray-400 block font-semibold">≈ Rp 0</span>
-                                </div>
-                            </div>
-                            <div class="border-t border-sand-100 my-0.5"></div>
-                            <div class="flex justify-between items-center gap-2">
-                                <span class="text-[10px] sm:text-[11px] text-gray-500 font-medium truncate">Spent This Month</span>
-                                <div class="text-right shrink-0">
-                                    <span id="dash-spent-month" class="text-xs sm:text-sm font-extrabold text-rose-600 block">NTD 0</span>
-                                    <span id="dash-spent-month-idr" class="text-[9px] text-gray-400 block font-semibold">≈ Rp 0</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="flex items-center justify-between pt-2 border-t border-sand-100 text-[9px] sm:text-[10px] text-gray-400 font-medium gap-2">
-                        <span class="truncate">Real-time stats</span>
-                        <button onclick="openExpenseSummaryAnalyzer()" class="text-sage-600 hover:text-sage-800 transition font-bold uppercase tracking-wider text-[9px]">View Breakdown</button>
-                    </div>
-                </div>
-
-                <!-- Live Conversion Card -->
-                <div class="bg-white p-5 sm:p-6 rounded-3xl border border-sand-200 shadow-sm flex flex-col justify-between min-h-[160px] min-w-0">
-                    <div>
-                        <span class="text-[10px] sm:text-xs font-semibold text-gray-400 uppercase tracking-wider block mb-2 truncate">Quick Converter (NTD ➔ IDR)</span>
-                        <div class="flex gap-2 items-center">
-                            <div class="relative flex-1 min-w-0">
-                                <span class="absolute left-2.5 top-2 text-[9px] font-bold text-gray-400">NTD</span>
-                                <input type="number" id="quick-convert-input" value="100" class="w-full pl-8 pr-1.5 py-1.5 border border-sand-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-sage-500 font-bold bg-white text-gray-700" oninput="calculateQuickConvert()">
-                            </div>
-                            <i data-lucide="arrow-right-left" class="w-3.5 h-3.5 text-sage-500 shrink-0"></i>
-                            <div class="relative flex-1 min-w-0">
-                                <span class="absolute left-2.5 top-2 text-[9px] font-bold text-gray-400">Rp</span>
-                                <input type="text" id="quick-convert-output" readonly class="w-full pl-7 pr-1.5 py-1.5 border border-sand-100 bg-sand-50 rounded-xl text-xs text-gray-500 font-semibold focus:outline-none">
-                            </div>
-                        </div>
-                    </div>
-                    <div class="flex items-center justify-between pt-2 border-t border-sand-100 text-[10px] sm:text-[11px] text-gray-400 gap-2">
-                        <span class="truncate">Live exchange rate</span>
-                        <button onclick="fetchExchangeRate()" class="p-1 text-sage-600 hover:text-sage-800 transition shrink-0" title="Refresh exchange rate">
-                            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-                        </button>
-                    </div>
                 </div>
             </div>
 
-            <!-- Dashboard Split Layout -->
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                <!-- Left panel: Today's Agenda -->
-                <div class="bg-white p-6 rounded-3xl border border-sand-200 shadow-sm lg:col-span-2">
-                    <div class="flex justify-between items-center mb-4">
-                        <h4 class="font-bold text-base text-sage-800 flex items-center gap-2">
-                            <i data-lucide="check-square" class="w-4 h-4 text-sage-500"></i>
-                            Today's Agenda
-                        </h4>
-                        <button onclick="switchTab('planner')" class="text-xs font-semibold text-sage-600 hover:text-sage-800 transition flex items-center gap-1">
-                            Manage All <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
-                        </button>
-                    </div>
-                    <div id="dash-agenda-list" class="space-y-3 max-h-[300px] overflow-y-auto pr-1">
-                        <!-- Agenda items injected dynamically -->
-                    </div>
-                </div>
-
-                <!-- Right panel: Quick Goals Summary -->
-                <div class="bg-white p-6 rounded-3xl border border-sand-200 shadow-sm">
-                    <div class="flex justify-between items-center mb-4">
-                        <h4 class="font-bold text-base text-sage-800 flex items-center gap-2">
-                            <i data-lucide="target" class="w-4 h-4 text-sage-500"></i>
-                            Goals & Milestones
-                        </h4>
-                        <button onclick="switchTab('goals')" class="text-xs font-semibold text-sage-600 hover:text-sage-800 transition">
-                            Details
-                        </button>
-                    </div>
-                    <div id="dash-goals-list" class="space-y-4">
-                        <!-- Goals dynamic list -->
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ============================================= -->
-        <!-- FINANCE TRACKER VIEW -->
-        <!-- ============================================= -->
-        <section id="view-finance" class="hidden space-y-6">
-            <header>
-                <h2 class="text-2xl font-bold text-sage-800">Income & Expense Management</h2>
-                <p class="text-sm text-gray-500">Track your daily transactions, keep logs, and analyze your budgets in NTD.</p>
-            </header>
-
-            <!-- Budget Manager Grid (Split into Budget Controls on Left, Daily/Monthly Quick-Check on Right) -->
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                
-                <!-- Left Card: Budget Allocation & Set Limit -->
-                <div class="bg-white p-6 rounded-3xl border border-sand-200 shadow-sm space-y-6 flex flex-col justify-between">
-                    <!-- Monthly Budget progress -->
-                    <div class="space-y-3">
-                        <div class="flex justify-between items-baseline">
-                            <h4 class="font-bold text-sage-800 text-sm">Monthly Budget Allocation</h4>
-                            <div class="text-right">
-                                <span class="text-xs text-gray-400">Total Spent:</span>
-                                <span id="fin-total-spent" class="font-bold text-rose-500 ml-1">NTD 0.00</span>
-                            </div>
-                        </div>
-                        <!-- Detailed Percentage Stats -->
-                        <div class="w-full bg-sand-100 h-4 rounded-full overflow-hidden relative shadow-inner">
-                            <div id="fin-budget-bar" class="bg-sage-500 h-4 rounded-full transition-all duration-500" style="width: 0%"></div>
-                        </div>
-                        <div class="flex justify-between text-xs font-semibold text-gray-500">
-                            <span id="fin-budget-pct-used">0% Spent</span>
-                            <span id="fin-budget-pct-left">100% Remaining</span>
-                        </div>
-                    </div>
-
-                    <!-- Set Monthly Limit Box: Located directly underneath budget allocation -->
-                    <div class="bg-sand-50 p-5 rounded-2xl border border-sand-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                        <div class="min-w-0 flex-1">
-                            <h5 class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Set Monthly Budget Limit (NTD)</h5>
-                            <p class="text-[11px] text-gray-400">Define your spending cap to update statistics.</p>
-                        </div>
-                        <div class="flex flex-wrap items-center gap-3">
-                            <div class="relative">
-                                <span class="absolute left-3 top-2 text-xs font-bold text-gray-400">NTD</span>
-                                <input type="number" id="input-monthly-limit" value="15000" class="w-32 pl-12 pr-3 py-1.5 border border-sand-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sage-500 font-bold text-sage-800" onchange="updateMonthlyBudgetLimit(this.value)">
-                            </div>
-                            <button onclick="saveBudgetLimit()" class="bg-sage-600 hover:bg-sage-700 text-white px-4 py-1.5 rounded-xl text-xs font-semibold transition shadow-sm shrink-0">Save Limit</button>
-                            <span id="budget-idr-equivalent" class="text-xs text-gray-500 font-medium block">≈ Rp 0</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Right Card: NEW Daily & Monthly Expenses Quick-Check Dashboard -->
-                <div class="bg-white p-6 rounded-3xl border border-sand-200 shadow-sm flex flex-col justify-between">
-                    <div>
-                        <div class="flex justify-between items-start mb-4">
+                <div class="space-y-6">
+                    <div class="bg-white border border-sand-200 rounded-3xl p-6 shadow-sm">
+                        <div class="flex justify-between items-center mb-4">
                             <div>
-                                <h4 class="font-bold text-sage-800 text-sm flex items-center gap-2">
-                                    <i data-lucide="calculator" class="w-4.5 h-4.5 text-sage-500"></i>
-                                    Expenses Quick-Check
-                                </h4>
-                                <p class="text-[11px] text-gray-400">Instantly monitor your daily and monthly outflows</p>
+                                <h3 class="font-bold text-sage-900 text-base">Monthly Budget Allocation</h3>
+                                <p class="text-xs text-gray-400">Percentage spent relative to your safety threshold</p>
                             </div>
-                            <button onclick="openExpenseSummaryAnalyzer()" class="text-xs font-bold text-sage-600 hover:text-sage-800 transition bg-sage-50 hover:bg-sage-100 px-3 py-1.5 rounded-xl flex items-center gap-1.5">
-                                <i data-lucide="bar-chart-3" class="w-3.5 h-3.5"></i>
-                                View Analyzer
+                            <span id="budgetPercentLabel" class="text-lg font-bold text-sage-800">0%</span>
+                        </div>
+                        
+                        <div class="w-full bg-sand-100 rounded-full h-3 mb-6 overflow-hidden">
+                            <div id="budgetProgressBar" class="bg-sage-500 h-3 rounded-full transition-all duration-500" style="w-full"></div>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-2 border-t border-sand-100 pt-4 text-center">
+                            <div>
+                                <p class="text-[10px] uppercase font-bold tracking-wider text-gray-400 mb-0.5">Total Limit</p>
+                                <span class="text-xs font-bold text-gray-700" id="budgetLimitText">0 NTD</span>
+                            </div>
+                            <div>
+                                <p class="text-[10px] uppercase font-bold tracking-wider text-gray-400 mb-0.5">Total Spent</p>
+                                <span class="text-xs font-bold text-red-600" id="budgetSpentText">0 NTD</span>
+                            </div>
+                            <div>
+                                <p class="text-[10px] uppercase font-bold tracking-wider text-gray-400 mb-0.5">Remaining</p>
+                                <span class="text-xs font-bold text-green-600" id="budgetRemainingText">0 NTD</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white border border-sand-200 rounded-3xl p-6 shadow-sm">
+                        <h4 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-3">Configure Monthly Budget Limit</h4>
+                        <div class="flex items-center space-x-3">
+                            <div class="relative flex-1">
+                                <span class="absolute left-3 top-2.5 text-xs font-semibold text-gray-400">NTD</span>
+                                <input type="number" id="monthlyThresholdInput" class="w-full bg-sand-50 border border-sand-200 rounded-xl pl-12 pr-3 py-2 text-sm font-semibold text-sand-800 focus:outline-none focus:border-sage-500" value="15000">
+                            </div>
+                            <button onclick="updateMonthlyLimitThreshold()" class="bg-sage-800 hover:bg-sage-900 text-white font-medium text-xs px-5 py-2.5 rounded-xl transition-all shadow-sm shrink-0">
+                                Apply Limit
                             </button>
                         </div>
-
-                        <!-- Side-by-side Daily vs Monthly metrics -->
-                        <div class="grid grid-cols-2 gap-4 mt-2">
-                            <!-- Daily outflow card -->
-                            <div class="bg-rose-50/40 border border-rose-100/70 p-4 rounded-2xl">
-                                <span class="text-[10px] font-bold text-rose-500 uppercase tracking-wider block">Spent Today</span>
-                                <div class="mt-1.5">
-                                    <span id="fin-spent-today" class="text-lg font-extrabold text-rose-700 block">NTD 0</span>
-                                    <span id="fin-spent-today-idr" class="text-xs font-semibold text-rose-500/80 block mt-0.5">≈ Rp 0</span>
-                                </div>
-                            </div>
-
-                            <!-- Monthly outflow card -->
-                            <div class="bg-amber-50/40 border border-amber-100/70 p-4 rounded-2xl">
-                                <span class="text-[10px] font-bold text-amber-600 uppercase tracking-wider block">Spent This Month</span>
-                                <div class="mt-1.5">
-                                    <span id="fin-spent-month" class="text-lg font-extrabold text-amber-800 block">NTD 0</span>
-                                    <span id="fin-spent-month-idr" class="text-xs font-semibold text-amber-600/80 block mt-0.5">≈ Rp 0</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Healthy spending target recommendation indicator -->
-                    <div class="mt-4 pt-3 border-t border-sand-100 flex items-center gap-2.5 text-xs text-gray-500">
-                        <div class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0"></div>
-                        <div class="min-w-0">
-                            <span class="font-semibold block text-[10px] text-gray-400 uppercase tracking-wide">Recommended Pace Guidance</span>
-                            <span class="text-gray-600">Keep average daily expenses under <strong class="text-sage-800">NTD 500</strong>.</span>
-                        </div>
                     </div>
                 </div>
 
-            </div>
-
-            <!-- Form Input + Logs grid -->
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                <!-- Add Transaction Form -->
-                <div class="bg-white p-6 rounded-3xl border border-sand-200 shadow-sm self-start">
-                    <h4 class="font-bold text-base text-sage-800 mb-4 flex items-center gap-2">
-                        <i data-lucide="plus-circle" class="w-4 h-4 text-sage-500"></i>
-                        Record Transaction
-                    </h4>
-                    <form id="form-transaction" onsubmit="addTransaction(event)" class="space-y-4">
-                        <div>
-                            <label class="block text-xs font-semibold text-gray-400 mb-1">Transaction Type</label>
-                            <div class="grid grid-cols-2 gap-2">
-                                <button type="button" id="btn-type-expense" onclick="setTransactionType('expense')" class="py-2 rounded-xl text-xs font-bold border border-rose-200 text-rose-600 bg-rose-50 flex items-center justify-center gap-1 transition">
-                                    <i data-lucide="trending-down" class="w-3.5 h-3.5"></i> Expense
-                                </button>
-                                <button type="button" id="btn-type-income" onclick="setTransactionType('income')" class="py-2 rounded-xl text-xs font-bold border border-sand-200 text-gray-500 flex items-center justify-center gap-1 transition">
-                                    <i data-lucide="trending-up" class="w-3.5 h-3.5"></i> Income
-                                </button>
-                            </div>
-                        </div>
-
-                        <div>
-                            <label class="block text-xs font-semibold text-gray-400 mb-1">Amount (NTD)</label>
-                            <div class="relative">
-                                <span class="absolute left-3 top-2.5 text-xs text-gray-400 font-bold">NTD</span>
-                                <input type="number" id="tx-amount" required placeholder="0" class="w-full pl-12 pr-4 py-2 border border-sand-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sage-500 font-semibold text-gray-800">
-                            </div>
-                        </div>
-
-                        <div>
-                            <label class="block text-xs font-semibold text-gray-400 mb-1">Category</label>
-                            <select id="tx-category" required class="w-full px-3 py-2 border border-sand-200 rounded-xl text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sage-500 text-gray-700">
-                                <!-- Categories dynamically loaded based on type -->
-                            </select>
-                        </div>
-
-                        <div>
-                            <label class="block text-xs font-semibold text-gray-400 mb-1">Date</label>
-                            <input type="date" id="tx-date" required class="w-full px-3 py-2 border border-sand-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sage-500 text-gray-700 font-medium">
-                        </div>
-
-                        <div>
-                            <label class="block text-xs font-semibold text-gray-400 mb-1">Note (Optional)</label>
-                            <textarea id="tx-notes" placeholder="e.g., Dinner at Shilin Market" class="w-full px-3 py-2 border border-sand-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sage-500 text-gray-700" rows="2"></textarea>
-                        </div>
-
-                        <button type="submit" class="w-full bg-sage-600 hover:bg-sage-700 text-white font-semibold py-2.5 rounded-xl text-sm transition shadow-sm flex items-center justify-center gap-2">
-                            <i data-lucide="check" class="w-4 h-4"></i> Save Transaction
-                        </button>
-                    </form>
-                </div>
-
-                <!-- Transaction Logs List -->
-                <div class="bg-white p-6 rounded-3xl border border-sand-200 shadow-sm lg:col-span-2 flex flex-col justify-between">
+                <div class="bg-white border border-sand-200 rounded-3xl p-6 shadow-sm flex flex-col justify-between">
                     <div>
                         <div class="flex justify-between items-center mb-4">
-                            <h4 class="font-bold text-base text-sage-800 flex items-center gap-2">
-                                <i data-lucide="list" class="w-4 h-4 text-sage-500"></i>
-                                Cash Flow Logs
-                            </h4>
-                            <button onclick="clearAllTransactions()" class="text-xs text-rose-500 hover:text-rose-700 font-semibold flex items-center gap-1 transition">
-                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Clear All
+                            <div>
+                                <h3 class="font-bold text-sage-900 text-base">Expenses Quick-Check</h3>
+                                <p class="text-xs text-gray-400">Real-time expenditure tracking metrics</p>
+                            </div>
+                            <button onclick="openAnalyzerModal()" class="text-xs font-semibold bg-sand-100 hover:bg-sand-200 text-sand-800 px-3 py-1.5 rounded-xl transition-all flex items-center space-x-1">
+                                <i data-lucide="bar-chart-3" class="w-3.5 h-3.5"></i>
+                                <span>Analyzer</span>
                             </button>
                         </div>
 
-                        <!-- Filter Tabs -->
-                        <div class="flex gap-2 mb-4 overflow-x-auto pb-1">
-                            <button onclick="filterTx('all')" id="btn-tx-all" class="px-3 py-1 bg-sage-100 text-sage-800 text-xs font-bold rounded-lg transition-all">All</button>
-                            <button onclick="filterTx('expense')" id="btn-tx-expense" class="px-3 py-1 bg-transparent hover:bg-sand-50 text-gray-500 text-xs font-semibold rounded-lg transition-all">Expenses</button>
-                            <button onclick="filterTx('income')" id="btn-tx-income" class="px-3 py-1 bg-transparent hover:bg-sand-50 text-gray-500 text-xs font-semibold rounded-lg transition-all">Incomes</button>
-                        </div>
-
-                        <div id="tx-logs-container" class="space-y-3 max-h-[350px] overflow-y-auto pr-1">
-                            <!-- Injected dynamically -->
-                        </div>
-                    </div>
-
-                    <div class="pt-4 border-t border-sand-100 mt-4 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-400 gap-2">
-                        <span>All conversions use the actual synced currency exchange rate.</span>
-                        <span id="rate-stamp" class="font-bold text-gray-500">1 NTD = Rp 495.00</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ============================================= -->
-        <!-- PLANNER (CALENDAR & TO-DO) VIEW -->
-        <!-- ============================================= -->
-        <section id="view-planner" class="hidden space-y-6">
-            <header>
-                <h2 class="text-2xl font-bold text-sage-800">Time-Blocking & Schedule Planner</h2>
-                <p class="text-sm text-gray-500">Plan out your productivity hours, schedule tasks, and keep track of agendas.</p>
-            </header>
-
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                <!-- Interactive Calendar Container -->
-                <div class="bg-white p-6 rounded-3xl border border-sand-200 shadow-sm lg:col-span-2">
-                    <div class="flex items-center justify-between mb-4">
-                        <h4 id="calendar-month-year" class="font-bold text-base text-sage-800">May 2026</h4>
-                        <div class="flex gap-1.5">
-                            <button onclick="changeMonth(-1)" class="p-1.5 rounded-lg border border-sand-200 hover:bg-sand-50 transition">
-                                <i data-lucide="chevron-left" class="w-4 h-4 text-gray-500"></i>
-                            </button>
-                            <button onclick="changeMonth(1)" class="p-1.5 rounded-lg border border-sand-200 hover:bg-sand-50 transition">
-                                <i data-lucide="chevron-right" class="w-4 h-4 text-gray-500"></i>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Calendar Grid -->
-                    <div class="grid grid-cols-7 gap-1.5 text-center text-xs font-bold text-gray-400 mb-2">
-                        <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
-                    </div>
-                    <div id="calendar-days-grid" class="grid grid-cols-7 gap-1.5">
-                        <!-- Dynamic Calendar cells -->
-                    </div>
-
-                    <div class="mt-4 flex flex-wrap gap-4 text-xs text-gray-400">
-                        <div class="flex items-center gap-1.5">
-                            <span class="w-3.5 h-3.5 rounded-lg bg-sage-500 block"></span> Selected Day
-                        </div>
-                        <div class="flex items-center gap-1.5">
-                            <span class="w-3.5 h-3.5 rounded-lg bg-amber-100 border border-amber-300 block"></span> Has Agenda (Changes Color)
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Right Side: Adding & listing tasks of selected date -->
-                <div class="bg-white p-6 rounded-3xl border border-sand-200 shadow-sm flex flex-col justify-between">
-                    <div>
-                        <div class="border-b border-sand-100 pb-3 mb-4">
-                            <span class="text-xs font-semibold text-gray-400 block uppercase tracking-wider">Schedule for</span>
-                            <h4 id="planner-selected-date-str" class="font-extrabold text-lg text-sage-800">May 18, 2026</h4>
-                        </div>
-
-                        <!-- Add Task Mini-Form -->
-                        <form id="form-task" onsubmit="addTask(event)" class="space-y-3 mb-5">
-                            <input type="text" id="task-title" required placeholder="Describe task / action..." class="w-full px-3 py-2 border border-sand-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-sage-500 text-gray-700">
-                            
-                            <div class="grid grid-cols-2 gap-2">
-                                <div>
-                                    <label class="block text-[10px] text-gray-400 font-semibold mb-1">Start Time</label>
-                                    <input type="time" id="task-time-start" required class="w-full px-2 py-1.5 border border-sand-200 rounded-xl text-xs focus:outline-none text-gray-700">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 my-auto">
+                            <div class="bg-sand-50 border border-sand-200 rounded-2xl p-4 flex flex-col justify-between">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-xs font-medium text-gray-500">Spent Today</span>
+                                    <span class="w-2 h-2 rounded-full bg-amber-500"></span>
                                 </div>
                                 <div>
-                                    <label class="block text-[10px] text-gray-400 font-semibold mb-1">End Time</label>
-                                    <input type="time" id="task-time-end" required class="w-full px-2 py-1.5 border border-sand-200 rounded-xl text-xs focus:outline-none text-gray-700">
+                                    <h4 class="text-xl font-bold text-sand-800" id="quickSpentTodayNTD">0 NTD</h4>
+                                    <p class="text-xs text-gray-400" id="quickSpentTodayIDR">Rp 0</p>
                                 </div>
                             </div>
+                            <div class="bg-sand-50 border border-sand-200 rounded-2xl p-4 flex flex-col justify-between">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-xs font-medium text-gray-500">Spent This Month</span>
+                                    <span class="w-2 h-2 rounded-full bg-red-500"></span>
+                                </div>
+                                <div>
+                                    <h4 class="text-xl font-bold text-sand-800" id="quickSpentMonthNTD">0 NTD</h4>
+                                    <p class="text-xs text-gray-400" id="quickSpentMonthIDR">Rp 0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
 
-                            <button type="submit" class="w-full bg-sage-500 hover:bg-sage-600 text-white font-semibold py-1.5 rounded-xl text-xs transition flex items-center justify-center gap-1.5 shadow-sm">
-                                <i data-lucide="plus" class="w-3.5 h-3.5"></i> Queue Task
-                            </button>
-                        </form>
+                    <div class="border-t border-sand-100 pt-4 mt-4 flex items-center justify-between text-xs text-gray-400">
+                        <span class="flex items-center"><i data-lucide="info" class="w-3.5 h-3.5 mr-1 text-sage-500"></i> Auto-recalculating on new ledger log entries</span>
+                        <button onclick="openAnalyzerModal()" class="text-sage-600 font-semibold hover:underline">View Details &rarr;</button>
+                    </div>
+                </div>
+            </div>
 
-                        <h5 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Time-Blocked Tasks</h5>
-                        <div id="planner-tasks-container" class="space-y-2 max-h-[220px] overflow-y-auto pr-1">
-                            <!-- Tasks list will be generated here -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="bg-white border border-sand-200 rounded-3xl p-6 shadow-sm">
+                    <h4 class="text-sm font-bold text-sage-900 mb-4 flex items-center"><i data-lucide="target" class="w-4 h-4 mr-2 text-sage-500"></i>Active Goals Preview</h4>
+                    <div class="space-y-3" id="dashGoalsOverviewContainer">
+                        </div>
+                </div>
+
+                <div class="bg-white border border-sand-200 rounded-3xl p-6 shadow-sm">
+                    <h4 class="text-sm font-bold text-sage-900 mb-4 flex items-center"><i data-lucide="history" class="w-4 h-4 mr-2 text-sage-500"></i>Recent Financial Activities</h4>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs">
+                            <thead>
+                                <tr class="border-b border-sand-100 text-gray-400 font-semibold">
+                                    <th class="pb-2">Details</th>
+                                    <th class="pb-2">Category</th>
+                                    <th class="pb-2 text-right">Amount (NTD)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dashRecentTransactionsTable">
+                                </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tab-finance" class="hidden space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="bg-white border border-sand-200 rounded-3xl p-6 shadow-sm h-fit">
+                    <h3 class="font-bold text-sage-900 mb-4 text-base flex items-center"><i data-lucide="plus-circle" class="w-4 h-4 mr-2 text-sage-500"></i>Log New Transaction</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-500 mb-1">Transaction Type</label>
+                            <select id="txType" onchange="adjustTransactionCategoriesDropdown()" class="w-full bg-sand-50 border border-sand-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-sage-500 font-medium">
+                                <option value="expense">Expense (-)</option>
+                                <option value="income">Income (+)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-500 mb-1">Description / Title</label>
+                            <input type="text" id="txDesc" placeholder="e.g., Dinner at Night Market" class="w-full bg-sand-50 border border-sand-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-sage-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-500 mb-1">Category</label>
+                            <select id="txCategory" class="w-full bg-sand-50 border border-sand-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-sage-500 font-medium">
+                                </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-500 mb-1">Amount (NTD)</label>
+                            <input type="number" id="txAmount" placeholder="0" class="w-full bg-sand-50 border border-sand-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-sage-500 font-semibold">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-500 mb-1">Date</label>
+                            <input type="date" id="txDate" class="w-full bg-sand-50 border border-sand-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-sage-500">
+                        </div>
+                        <button onclick="createNewTransactionEntry()" class="w-full bg-sage-800 hover:bg-sage-900 text-white font-medium text-sm py-2.5 rounded-xl transition-all shadow-sm">
+                            Save Entry
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-white border border-sand-200 rounded-3xl p-6 shadow-sm lg:col-span-2 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="font-bold text-sage-900 text-base">Financial Statement Ledger</h3>
+                            <button onclick="clearAllTransactionsHistory()" class="text-xs text-red-500 hover:underline flex items-center"><i data-lucide="trash-2" class="w-3.5 h-3.5 mr-1"></i>Clear All Logs</button>
+                        </div>
+                        <div class="overflow-x-auto max-h-[420px] overflow-y-auto pr-1">
+                            <table class="w-full text-left text-sm">
+                                <thead>
+                                    <tr class="border-b border-sand-200 text-gray-400 font-medium text-xs">
+                                        <th class="pb-2">Date</th>
+                                        <th class="pb-2">Description</th>
+                                        <th class="pb-2">Category</th>
+                                        <th class="pb-2 text-right">Amount</th>
+                                        <th class="pb-2 text-center">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="financeLedgerTableBody" class="divide-y divide-sand-100 text-xs">
+                                    </tbody>
+                            </table>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- ============================================= -->
-        <!-- GOALS TRACKER VIEW -->
-        <!-- ============================================= -->
-        <section id="view-goals" class="hidden space-y-6">
-            <header class="flex justify-between items-start gap-4 flex-wrap">
-                <div>
-                    <h2 class="text-2xl font-bold text-sage-800">Financial Goals & Dreams</h2>
-                    <p class="text-sm text-gray-500">Plan out major savings goals or items you want to buy, and update savings progress.</p>
+        <section id="tab-productivity" class="hidden space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="bg-white border border-sand-200 rounded-3xl p-6 shadow-sm">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-bold text-sage-900 text-base" id="calendarMonthYearTitle">May 2026</h3>
+                        <div class="flex space-x-1">
+                            <button onclick="navigateCalendarMonth(-1)" class="p-1.5 rounded-lg hover:bg-sand-100"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+                            <button onclick="navigateCalendarMonth(1)" class="p-1.5 rounded-lg hover:bg-sand-100"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-7 gap-1 text-center text-xs font-semibold mb-2 text-gray-400">
+                        <div>Su</div><div>Mo</div><div>Tu</div><div>We</div><div>Th</div><div>Fr</div><div>Sa</div>
+                    </div>
+                    <div class="grid grid-cols-7 gap-1 text-center text-xs" id="calendarDaysGrid">
+                        </div>
+                    <div class="mt-4 pt-3 border-t border-sand-100 text-[11px] text-gray-400 flex items-center justify-between">
+                        <span class="flex items-center"><span class="w-2.5 h-2.5 bg-[#F3EBDD] border border-[#EAD8C2] rounded-md mr-1.5 inline-block"></span> Highlighted Dates = Active Tasks</span>
+                    </div>
                 </div>
-                <button onclick="toggleGoalForm(true)" class="bg-sage-600 hover:bg-sage-700 text-white px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2 shadow-sm">
-                    <i data-lucide="plus" class="w-4 h-4"></i> New Dream
-                </button>
-            </header>
 
-            <!-- Inline Add Goal Form Component (Collapsible) -->
-            <div id="add-goal-form-wrapper" class="hidden bg-white p-6 rounded-3xl border border-sand-200 shadow-sm">
-                <div class="flex justify-between items-center mb-4">
-                    <h4 class="font-bold text-base text-sage-800">Define a New Goal</h4>
-                    <button onclick="toggleGoalForm(false)" class="text-gray-400 hover:text-gray-600"><i data-lucide="x" class="w-5 h-5"></i></button>
+                <div class="bg-white border border-sand-200 rounded-3xl p-6 shadow-sm">
+                    <h3 class="font-bold text-sage-900 mb-4 text-base flex items-center"><i data-lucide="calendar-plus" class="w-4 h-4 mr-2 text-sage-500"></i>Schedule New Task</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-500 mb-1">Task Agenda Title</label>
+                            <input type="text" id="taskTitle" placeholder="e.g., Corporate Strategy Assignment" class="w-full bg-sand-50 border border-sand-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-sage-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-500 mb-1">Target Date</label>
+                            <input type="date" id="taskDate" class="w-full bg-sand-50 border border-sand-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-sage-500">
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-500 mb-1">Start Time</label>
+                                <input type="time" id="taskStartTime" class="w-full bg-sand-50 border border-sand-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-sage-500 font-medium">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-500 mb-1">End Time</label>
+                                <input type="time" id="taskEndTime" class="w-full bg-sand-50 border border-sand-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-sage-500 font-medium">
+                            </div>
+                        </div>
+                        <button onclick="createNewAgendaTask()" class="w-full bg-sage-800 hover:bg-sage-900 text-white font-medium text-sm py-2.5 rounded-xl transition-all shadow-sm">
+                            Add to Timeline
+                        </button>
+                    </div>
                 </div>
-                <form id="form-goal" onsubmit="addGoal(event)" class="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
-                    <div>
-                        <label class="block text-xs font-semibold text-gray-400 mb-1">Goal Description</label>
-                        <input type="text" id="goal-title" required placeholder="e.g., Return Flight Ticket" class="w-full px-3 py-2 border border-sand-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sage-500 text-gray-700">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-gray-400 mb-1">Target Amount (NTD)</label>
-                        <input type="number" id="goal-target" required placeholder="Target NTD" class="w-full px-3 py-2 border border-sand-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sage-500 text-gray-700 font-semibold">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-gray-400 mb-1">Saved So Far (NTD)</label>
-                        <input type="number" id="goal-current" required placeholder="Initial NTD savings" class="w-full px-3 py-2 border border-sand-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sage-500 text-gray-700 font-semibold">
-                    </div>
-                    <div class="flex gap-2">
-                        <button type="submit" class="flex-1 bg-sage-600 hover:bg-sage-700 text-white font-semibold py-2 rounded-xl text-sm transition shadow-sm">Add Goal</button>
-                        <button type="button" onclick="toggleGoalForm(false)" class="bg-sand-100 hover:bg-sand-200 text-gray-600 font-semibold py-2 px-3 rounded-xl text-sm transition">Cancel</button>
-                    </div>
-                </form>
-            </div>
 
-            <!-- Goals Grid Card Structure -->
-            <div id="goals-grid-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Dynamically generated custom goals -->
+                <div class="bg-white border border-sand-200 rounded-3xl p-6 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="font-bold text-sage-900 text-base">To-Do Timeline</h3>
+                            <button onclick="clearAllTasksHistory()" class="text-xs text-red-500 hover:underline">Clear All</button>
+                        </div>
+                        <div class="space-y-3 max-h-[340px] overflow-y-auto pr-1" id="todoTimelineContainer">
+                            </div>
+                    </div>
+                </div>
             </div>
         </section>
 
+        <section id="tab-goals" class="hidden space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="bg-white border border-sand-200 rounded-3xl p-6 shadow-sm h-fit">
+                    <h3 class="font-bold text-sage-900 mb-4 text-base flex items-center"><i data-lucide="flag" class="w-4 h-4 mr-2 text-sage-500"></i>Launch Goal Milestone</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-500 mb-1">Goal Destination Title</label>
+                            <input type="text" id="goalTitle" placeholder="e.g., Flight Ticket Home to Jakarta" class="w-full bg-sand-50 border border-sand-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-sage-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-500 mb-1">Target Threshold Amount (NTD)</label>
+                            <input type="number" id="goalTargetNTD" placeholder="0" class="w-full bg-sand-50 border border-sand-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-sage-500 font-semibold">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-500 mb-1">Initial Deposited Savings (NTD)</label>
+                            <input type="number" id="goalCurrentNTD" placeholder="0" class="w-full bg-sand-50 border border-sand-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-sage-500 font-semibold">
+                        </div>
+                        <button onclick="createNewGoalMilestone()" class="w-full bg-sage-800 hover:bg-sage-900 text-white font-medium text-sm py-2.5 rounded-xl transition-all shadow-sm">
+                            Create Milestone
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-white border border-sand-200 rounded-3xl p-6 shadow-sm lg:col-span-2">
+                    <h3 class="font-bold text-sage-900 mb-4 text-base">Financial Milestones Management Hub</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 max-h-[460px] overflow-y-auto pr-1" id="goalsHubGridContainer">
+                        </div>
+                </div>
+            </div>
+        </section>
     </main>
 
+    <div id="analyzerModal" class="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-2xl rounded-3xl p-6 shadow-xl relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeAnalyzerModal()" class="absolute right-4 top-4 text-gray-400 hover:text-gray-600">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            
+            <div class="mb-6">
+                <h3 class="text-xl font-bold text-sage-900">Expenses Analytical Breakdown</h3>
+                <p class="text-xs text-gray-400">Day-by-day structural visualization of your financial spending</p>
+            </div>
+
+            <div class="bg-sand-50 border border-sand-200 rounded-2xl p-4 mb-6">
+                <h4 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-4">Daily Spent Volume (Current Month)</h4>
+                <div class="h-40 flex items-end justify-between gap-1 pt-6 px-2 border-b border-sand-200" id="analyzerChartBarsContainer">
+                    </div>
+                <div class="flex justify-between text-[10px] text-gray-400 mt-2 px-1">
+                    <span>Day 1</span>
+                    <span>Day 15</span>
+                    <span>Day 31</span>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-3">Expenses Distribution by Category</h4>
+                <div class="space-y-2.5" id="analyzerCategoryDistributionList">
+                    </div>
+            </div>
+        </div>
+    </div>
+
     <script>
-        // Global App State
-        const state = {
-            username: 'Carol',
+        // System Global Reactive State Context Model
+        let systemState = {
+            profileName: localStorage.getItem('carol_profileName') || 'Carol',
             currentTab: 'dashboard',
-            transactions: [
-                { id: '1', type: 'expense', amount: 120, category: 'Food & Drinks', date: '2026-05-18', notes: 'Lunch box at 7-11' },
-                { id: '2', type: 'expense', amount: 80, category: 'Transportation', date: '2026-05-18', notes: 'EasyCard topup' },
-                { id: '3', type: 'income', amount: 1500, category: 'Freelance Work', date: '2026-05-15', notes: 'Translation project payout' },
-                { id: '4', type: 'expense', amount: 6500, category: 'Rent & Housing', date: '2026-05-01', notes: 'Monthly rent billing' }
+            exchangeRate: 554.60,
+            monthlyBudgetLimit: parseFloat(localStorage.getItem('carol_monthlyBudgetLimit')) || 15000,
+            transactions: JSON.parse(localStorage.getItem('carol_transactions')) || [
+                { id: 1, type: 'income', desc: 'Monthly Allowance', category: 'Salary & Allowances', amount: 20000, date: '2026-05-01' },
+                { id: 2, type: 'expense', desc: 'Groceries shopping at RT-Mart', category: 'Food & Drinks', amount: 1250, date: '2026-05-18' }
             ],
-            tasks: [
-                { id: 't1', title: 'Chinese Mandarin HSK Study Session', date: '2026-05-18', startTime: '09:00', endTime: '11:00', completed: false },
-                { id: 't2', title: 'Groceries shopping at RT-Mart', date: '2026-05-18', startTime: '16:00', endTime: '17:30', completed: true },
-                { id: 't3', title: 'Review mid-month accounts', date: '2026-05-20', startTime: '20:00', endTime: '21:00', completed: false }
+            tasks: JSON.parse(localStorage.getItem('carol_tasks')) || [
+                { id: 1, title: 'Chinese Mandarin HSK Study Session', date: '2026-05-18', start: '09:00', end: '11:00', done: false },
+                { id: 2, title: 'Groceries shopping at RT-Mart', date: '2026-05-18', start: '16:00', end: '17:30', done: true }
             ],
-            goals: [
-                { id: 'g1', title: 'Flight Ticket home to Jakarta', target: 12000, current: 8000 },
-                { id: 'g2', title: 'Personal Safety Buffer Fund', target: 50000, current: 25000 },
-                { id: 'g3', title: 'Metro Foldable Bike', target: 6000, current: 1500 }
+            goals: JSON.parse(localStorage.getItem('carol_goals')) || [
+                { id: 1, title: 'Flight Ticket home to Jakarta', target: 12000, current: 8000 },
+                { id: 2, title: 'Personal Safety Buffer Fund', target: 30000, current: 15000 },
+                { id: 3, title: 'Metro Foldable Bike', target: 6000, current: 1500 }
             ],
-            budgetLimit: 15000, // Monthly Limit NTD
-            currentTwdToIdrRate: 495.50, // Default fallback exchange rate
-            selectedDate: '2026-05-18', // YYYY-MM-DD
-            calendarMonth: 4, // May (0-indexed)
-            calendarYear: 2026,
-            activeTxType: 'expense'
+            calendarSelectedDate: new Date(2026, 4, 18) // May 18, 2026
         };
 
-        // Transaction Categories
-        const categoriesMap = {
-            expense: ["Food & Drinks", "Rent & Housing", "Transportation", "Entertainment", "Groceries", "Utilities", "Shopping", "Others"],
-            income: ["Salary & Wages", "Freelance Work", "Investments", "Allowance / Gift", "Others"]
-        };
+        const EXPENSE_CATEGORIES = ['Food & Drinks', 'Rent & Housing', 'Transportation', 'Entertainment', 'Education & Books', 'Others'];
+        const INCOME_CATEGORIES = ['Salary & Allowances', 'Freelance & Gigs', 'Investments', 'Gifts & Others'];
 
+        // Helper function to update state and sync to localStorage
+        function updateStateAndSync(key, data) {
+            systemState[key] = data;
+            localStorage.setItem('carol_' + key, JSON.stringify(data));
+            evaluateSystemCalculationsEngine();
+        }
+
+        // Initialize Core Engine
         window.addEventListener('DOMContentLoaded', () => {
-            // Setup default fields
-            document.getElementById('tx-date').value = getTodayDateString();
-            document.getElementById('username-input').value = state.username;
-            document.getElementById('welcome-username').innerText = state.username;
-
-            formatHeaderDate();
-            fetchExchangeRate();
-            updateCategoryOptions();
-            renderApp();
-
             lucide.createIcons();
+            
+            // Set input defaults
+            document.getElementById('txDate').value = '2026-05-18';
+            document.getElementById('taskDate').value = '2026-05-18';
+            document.getElementById('monthlyThresholdInput').value = systemState.monthlyBudgetLimit;
+            document.getElementById('profileNameInput').value = systemState.profileName;
+            
+            // Setup Live Profiler listener
+            document.getElementById('profileNameInput').addEventListener('input', (e) => {
+                const newName = e.target.value.trim() || 'Carol';
+                systemState.profileName = newName;
+                localStorage.setItem('carol_profileName', newName);
+                document.getElementById('welcomeHeader').innerText = `Hello, ${newName}!`;
+            });
+
+            // Currency converter bindings
+            document.getElementById('quickNtdInput').addEventListener('input', (e) => {
+                const val = parseFloat(e.target.value) || 0;
+                document.getElementById('quickIdrOutput').value = Math.round(val * systemState.exchangeRate).toLocaleString('id-ID');
+            });
+
+            adjustTransactionCategoriesDropdown();
+            evaluateSystemCalculationsEngine();
+            renderSystemCalendarStructure();
         });
 
-        function getTodayDateString() {
-            return "2026-05-18"; 
-        }
-
-        function formatHeaderDate() {
-            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-            const today = new Date('2026-05-18');
-            document.getElementById('current-date-string').innerText = today.toLocaleDateString('en-US', options);
-        }
-
-        // Custom Profile Name update
-        function handleUsernameChange(val) {
-            const trimmed = val.trim();
-            if (trimmed.length > 0) {
-                state.username = trimmed;
-                document.getElementById('welcome-username').innerText = trimmed;
-            }
-        }
-
-        // Display premium toast alerts instead of alerts
-        function showToast(message, isSuccess = true) {
-            const toast = document.getElementById('toast');
-            const iconContainer = document.getElementById('toast-icon');
-            const msgEl = document.getElementById('toast-msg');
-
-            msgEl.innerText = message;
-            if (isSuccess) {
-                iconContainer.className = "w-8 h-8 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center";
-                iconContainer.innerHTML = '<i data-lucide="check" class="w-4 h-4"></i>';
-            } else {
-                iconContainer.className = "w-8 h-8 rounded-lg bg-rose-100 text-rose-600 flex items-center justify-center";
-                iconContainer.innerHTML = '<i data-lucide="alert-circle" class="w-4 h-4"></i>';
-            }
-            lucide.createIcons();
-
-            toast.classList.remove('translate-y-[-100px]', 'opacity-0', 'pointer-events-none');
-            toast.classList.add('translate-y-0', 'opacity-100');
-
-            setTimeout(() => {
-                toast.classList.add('translate-y-[-100px]', 'opacity-0', 'pointer-events-none');
-                toast.classList.remove('translate-y-0', 'opacity-100');
-            }, 3000);
-        }
-
-        // Fetch Live rate NTD to IDR
-        async function fetchExchangeRate() {
-            try {
-                const response = await fetch('https://open.er-api.com/v6/latest/TWD');
-                const data = await response.json();
-                if (data && data.rates && data.rates.IDR) {
-                    state.currentTwdToIdrRate = parseFloat(data.rates.IDR);
-                    showToast("Live exchange rate updated successfully!", true);
-                }
-            } catch (error) {
-                console.warn("Failed fetching exchange rate. Using default.", error);
-            }
-            updateRateDisplays();
-        }
-
-        function updateRateDisplays() {
-            const rateStr = `Rp ${state.currentTwdToIdrRate.toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-            document.getElementById('sidebar-rate-display').innerText = rateStr;
-            document.getElementById('rate-stamp').innerText = `1 TWD = ${rateStr}`;
-            
-            calculateQuickConvert();
-            renderDashboard();
-            renderFinance();
-        }
-
-        function calculateQuickConvert() {
-            const ntdInput = parseFloat(document.getElementById('quick-convert-input').value) || 0;
-            const calculated = ntdInput * state.currentTwdToIdrRate;
-            document.getElementById('quick-convert-output').value = calculated.toLocaleString('id-ID', { maximumFractionDigits: 0 });
-        }
-
-        // Tab Switcher
-        function switchTab(tabId) {
-            document.getElementById('view-dashboard').classList.add('hidden');
-            document.getElementById('view-finance').classList.add('hidden');
-            document.getElementById('view-planner').classList.add('hidden');
-            document.getElementById('view-goals').classList.add('hidden');
-
-            document.getElementById('nav-dashboard').classList.remove('active-tab');
-            document.getElementById('nav-finance').classList.remove('active-tab');
-            document.getElementById('nav-planner').classList.remove('active-tab');
-            document.getElementById('nav-goals').classList.remove('active-tab');
-
-            document.getElementById(`view-${tabId}`).classList.remove('hidden');
-            document.getElementById(`nav-${tabId}`).classList.add('active-tab');
-
-            state.currentTab = tabId;
-            renderApp();
-        }
-
-        function updateCategoryOptions() {
-            const categorySelect = document.getElementById('tx-category');
-            categorySelect.innerHTML = '';
-            
-            const list = categoriesMap[state.activeTxType];
-            list.forEach(category => {
-                const option = document.createElement('option');
-                option.value = category;
-                option.textContent = category;
-                categorySelect.appendChild(option);
+        // Tab Navigation Router Control
+        function switchTab(targetTabId) {
+            ['dashboard', 'finance', 'productivity', 'goals'].forEach(tab => {
+                document.getElementById(`tab-${tab}`).classList.add('hidden');
+                document.getElementById(`btn-${tab}`).className = "w-full flex items-center space-x-3 px-4 py-3 rounded-xl transition-all text-sm text-left text-gray-500 hover:bg-sand-50 hover:text-sand-800";
             });
-        }
-
-        function renderApp() {
-            if (state.currentTab === 'dashboard') {
-                renderDashboard();
-            } else if (state.currentTab === 'finance') {
-                renderFinance();
-            } else if (state.currentTab === 'planner') {
-                renderPlanner();
-            } else if (state.currentTab === 'goals') {
-                renderGoals();
-            }
+            document.getElementById(`tab-${targetTabId}`).classList.remove('hidden');
+            document.getElementById(`btn-${targetTabId}`).className = "active-tab w-full flex items-center space-x-3 px-4 py-3 rounded-xl transition-all text-sm text-left";
+            systemState.currentTab = targetTabId;
             lucide.createIcons();
         }
 
-        // =============================================
-        // DASHBOARD RENDER LOGIC
-        // =============================================
-        function renderDashboard() {
-            let totalIncome = 0;
-            let totalExpense = 0;
-            
-            state.transactions.forEach(tx => {
-                if (tx.type === 'income') totalIncome += tx.amount;
-                else totalExpense += tx.amount;
-            });
-
-            const balance = totalIncome - totalExpense;
-            const balanceIdr = balance * state.currentTwdToIdrRate;
-
-            document.getElementById('dash-balance').innerText = `NTD ${balance.toLocaleString()}`;
-            document.getElementById('dash-balance-idr').innerText = `≈ Rp ${balanceIdr.toLocaleString('id-ID', { maximumFractionDigits: 0 })}`;
-
-            // Calculate daily expenses (for May 18, 2026)
-            const todayDateStr = getTodayDateString();
-            const todayExpenses = state.transactions
-                .filter(tx => tx.type === 'expense' && tx.date === todayDateStr)
-                .reduce((sum, tx) => sum + tx.amount, 0);
-            
-            const todayExpensesIdr = todayExpenses * state.currentTwdToIdrRate;
-
-            // Calculate monthly expenses (May 2026)
-            const currentMonthExpenses = state.transactions
-                .filter(tx => tx.type === 'expense' && tx.date.startsWith('2026-05'))
-                .reduce((sum, tx) => sum + tx.amount, 0);
-
-            const currentMonthExpensesIdr = currentMonthExpenses * state.currentTwdToIdrRate;
-
-            // Update new spending summary indicators
-            document.getElementById('dash-spent-today').innerText = `NTD ${todayExpenses.toLocaleString()}`;
-            document.getElementById('dash-spent-today-idr').innerText = `≈ Rp ${todayExpensesIdr.toLocaleString('id-ID', { maximumFractionDigits: 0 })}`;
-            document.getElementById('dash-spent-month').innerText = `NTD ${currentMonthExpenses.toLocaleString()}`;
-            document.getElementById('dash-spent-month-idr').innerText = `≈ Rp ${currentMonthExpensesIdr.toLocaleString('id-ID', { maximumFractionDigits: 0 })}`;
-
-            const budgetRemaining = state.budgetLimit - currentMonthExpenses;
-            const percentageUsed = Math.min((currentMonthExpenses / state.budgetLimit) * 100, 100);
-            const percentageLeft = Math.max(100 - percentageUsed, 0);
-
-            const dashBudgetPercent = document.getElementById('dash-budget-percent');
-            const dashBudgetBar = document.getElementById('dash-budget-bar');
-            const dashBudgetBadge = document.getElementById('dash-budget-badge');
-
-            dashBudgetPercent.innerText = `${percentageLeft.toFixed(0)}% Available`;
-            dashBudgetBar.style.width = `${percentageLeft}%`;
-            
-            document.getElementById('dash-total-spent').innerText = `Spent: NTD ${currentMonthExpenses.toLocaleString()}`;
-            document.getElementById('dash-budget-total').innerText = `Limit: NTD ${state.budgetLimit.toLocaleString()}`;
-
-            if (percentageUsed > 85) {
-                dashBudgetBadge.className = "px-2 py-0.5 text-[9px] font-bold uppercase rounded bg-rose-50 text-rose-700 border border-rose-100";
-                dashBudgetBadge.innerText = "Critical";
-                dashBudgetBar.className = "bg-rose-500 h-2 rounded-full transition-all duration-500";
-            } else if (percentageUsed > 60) {
-                dashBudgetBadge.className = "px-2 py-0.5 text-[9px] font-bold uppercase rounded bg-amber-50 text-amber-700 border border-amber-100";
-                dashBudgetBadge.innerText = "Warning";
-                dashBudgetBar.className = "bg-amber-500 h-2 rounded-full transition-all duration-500";
-            } else {
-                dashBudgetBadge.className = "px-2 py-0.5 text-[9px] font-bold uppercase rounded bg-emerald-50 text-emerald-700 border border-emerald-100";
-                dashBudgetBadge.innerText = "Safe";
-                dashBudgetBar.className = "bg-sage-500 h-2 rounded-full transition-all duration-500";
-            }
-
-            // Render Today's tasks (May 18, 2026)
-            const todayTasks = state.tasks.filter(t => t.date === '2026-05-18');
-            const agendaContainer = document.getElementById('dash-agenda-list');
-            agendaContainer.innerHTML = '';
-
-            if (todayTasks.length === 0) {
-                agendaContainer.innerHTML = `
-                    <div class="text-center py-8 text-gray-400">
-                        <i data-lucide="smile" class="w-8 h-8 mx-auto mb-2 text-gray-300"></i>
-                        <p class="text-xs font-semibold">No planned tasks for today.</p>
-                    </div>
-                `;
-            } else {
-                todayTasks.forEach(task => {
-                    const isChecked = task.completed ? 'checked' : '';
-                    const strikeStyle = task.completed ? 'line-through text-gray-400' : 'text-gray-700';
-                    const timeRange = `${task.startTime} - ${task.endTime}`;
-
-                    agendaContainer.innerHTML += `
-                        <div class="flex items-center justify-between p-3.5 bg-sand-50 rounded-2xl border border-sand-200 hover:border-sage-200 transition">
-                            <div class="flex items-center gap-3">
-                                <input type="checkbox" ${isChecked} onchange="toggleTaskStatus('${task.id}')" class="w-4 h-4 rounded text-sage-600 focus:ring-sage-500 border-sand-300">
-                                <div>
-                                    <span class="text-sm font-bold ${strikeStyle}">${task.title}</span>
-                                    <span class="text-[10px] block text-gray-400 font-semibold mt-0.5">${timeRange}</span>
-                                </div>
-                            </div>
-                            <span class="text-xs px-2.5 py-1 rounded-lg font-bold ${task.completed ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'}">
-                                ${task.completed ? 'Done' : 'Pending'}
-                            </span>
-                        </div>
-                    `;
-                });
-            }
-
-            // Goals Summary List
-            const goalsContainer = document.getElementById('dash-goals-list');
-            goalsContainer.innerHTML = '';
-            
-            state.goals.slice(0, 3).forEach(goal => {
-                const percent = Math.min((goal.current / goal.target) * 100, 100);
-                goalsContainer.innerHTML += `
-                    <div class="space-y-1.5">
-                        <div class="flex justify-between text-xs">
-                            <span class="font-bold text-gray-700">${goal.title}</span>
-                            <span class="font-extrabold text-sage-800">${percent.toFixed(0)}%</span>
-                        </div>
-                        <div class="w-full bg-sand-100 h-2 rounded-full overflow-hidden">
-                            <div class="bg-sage-500 h-2 rounded-full" style="width: ${percent}%"></div>
-                        </div>
-                    </div>
-                `;
+        // Dynamic categories selector logic
+        function adjustTransactionCategoriesDropdown() {
+            const type = document.getElementById('txType').value;
+            const dropdown = document.getElementById('txCategory');
+            dropdown.innerHTML = '';
+            const targetedArray = (type === 'expense') ? EXPENSE_CATEGORIES : INCOME_CATEGORIES;
+            targetedArray.forEach(cat => {
+                dropdown.innerHTML += `<option value="${cat}">${cat}</option>`;
             });
         }
 
-        // Modal Controls & Calculations
-        function toggleExpenseModal(show) {
-            const modal = document.getElementById('expense-modal');
-            const content = document.getElementById('expense-modal-content');
-            if (show) {
-                modal.classList.remove('opacity-0', 'pointer-events-none');
-                content.classList.remove('scale-95');
-                content.classList.add('scale-100');
-            } else {
-                modal.classList.add('opacity-0', 'pointer-events-none');
-                content.classList.remove('scale-100');
-                content.classList.add('scale-95');
-            }
+        // Refresh Currency Exchange Rates Simulation binding
+        function triggerRateRefresh() {
+            systemState.exchangeRate = +(550 + Math.random() * 10).toFixed(2);
+            document.getElementById('currentRateLabel').innerText = systemState.exchangeRate.toFixed(2);
+            const val = parseFloat(document.getElementById('quickNtdInput').value) || 0;
+            document.getElementById('quickIdrOutput').value = Math.round(val * systemState.exchangeRate).toLocaleString('id-ID');
+            evaluateSystemCalculationsEngine();
         }
 
-        function openExpenseSummaryAnalyzer() {
-            const rateStr = `Rp ${state.currentTwdToIdrRate.toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-            document.getElementById('modal-rate-stamp').innerText = `1 NTD = ${rateStr}`;
+        // Main Evaluation Metrics Engineering Engine
+        function evaluateSystemCalculationsEngine() {
+            document.getElementById('welcomeHeader').innerText = `Hello, ${systemState.profileName}!`;
 
-            // Calculate Today vs Month-to-date
-            const todayStr = getTodayDateString();
-            const todayExpenses = state.transactions
-                .filter(tx => tx.type === 'expense' && tx.date === todayStr)
-                .reduce((sum, tx) => sum + tx.amount, 0);
+            // Calculate Balance Ledger
+            let totalBalanceNTD = 0;
+            let totalSpentThisMonthNTD = 0;
+            let totalSpentTodayNTD = 0;
 
-            const monthExpenses = state.transactions
-                .filter(tx => tx.type === 'expense' && tx.date.startsWith('2026-05'))
-                .reduce((sum, tx) => sum + tx.amount, 0);
+            const targetMonthStr = "2026-05";
+            const targetTodayStr = "2026-05-18";
 
-            document.getElementById('modal-spent-today').innerText = `NTD ${todayExpenses.toLocaleString()}`;
-            document.getElementById('modal-spent-today-idr').innerText = `≈ Rp ${(todayExpenses * state.currentTwdToIdrRate).toLocaleString('id-ID', { maximumFractionDigits: 0 })}`;
-            document.getElementById('modal-spent-month').innerText = `NTD ${monthExpenses.toLocaleString()}`;
-            document.getElementById('modal-spent-month-idr').innerText = `≈ Rp ${(monthExpenses * state.currentTwdToIdrRate).toLocaleString('id-ID', { maximumFractionDigits: 0 })}`;
-
-            // Populate Daily Breakdown Progress Bars (Chart)
-            const dailyMap = {};
-            state.transactions.forEach(tx => {
-                if (tx.type === 'expense' && tx.date.startsWith('2026-05')) {
-                    dailyMap[tx.date] = (dailyMap[tx.date] || 0) + tx.amount;
-                }
-            });
-
-            const barsContainer = document.getElementById('modal-chart-bars');
-            barsContainer.innerHTML = '';
-
-            const sortedDates = Object.keys(dailyMap).sort((a,b) => b.localeCompare(a));
-            const maxSpentOnSingleDay = Math.max(...Object.values(dailyMap), 1);
-
-            if (sortedDates.length === 0) {
-                barsContainer.innerHTML = `
-                    <div class="text-center py-6 text-gray-400 text-xs">
-                        No expenses logged for this month yet.
-                    </div>
-                `;
-            } else {
-                sortedDates.forEach(dateStr => {
-                    const amount = dailyMap[dateStr];
-                    const percent = (amount / maxSpentOnSingleDay) * 100;
-                    const dateFormatted = new Date(dateStr).toLocaleDateString('en-US', { month: 'short', day: 'numeric', weekday: 'short' });
-                    const idrValue = amount * state.currentTwdToIdrRate;
-
-                    barsContainer.innerHTML += `
-                        <div class="space-y-1">
-                            <div class="flex justify-between text-xs font-semibold">
-                                <span class="text-gray-600">${dateFormatted}</span>
-                                <span class="text-rose-600 font-bold">NTD ${amount.toLocaleString()} <span class="text-[10px] text-gray-400 font-medium">(≈ Rp ${idrValue.toLocaleString('id-ID', { maximumFractionDigits: 0 })})</span></span>
-                            </div>
-                            <div class="w-full bg-sand-200 h-2.5 rounded-full overflow-hidden">
-                                <div class="bg-rose-500 h-full rounded-full transition-all duration-500" style="width: ${percent}%"></div>
-                            </div>
-                        </div>
-                    `;
-                });
-            }
-
-            // Populate Categories summary list
-            const categoryMap = {};
-            state.transactions.forEach(tx => {
-                if (tx.type === 'expense' && tx.date.startsWith('2026-05')) {
-                    categoryMap[tx.category] = (categoryMap[tx.category] || 0) + tx.amount;
-                }
-            });
-
-            const categoryContainer = document.getElementById('modal-category-list');
-            categoryContainer.innerHTML = '';
-
-            const categoriesSorted = Object.entries(categoryMap).sort((a, b) => b[1] - a[1]);
-
-            if (categoriesSorted.length === 0) {
-                categoryContainer.innerHTML = `
-                    <div class="text-center py-4 text-gray-400 text-xs">
-                        No category breakdowns available.
-                    </div>
-                `;
-            } else {
-                categoriesSorted.forEach(([cat, amount]) => {
-                    const pctOfTotal = (amount / monthExpenses) * 100;
-                    const idrVal = amount * state.currentTwdToIdrRate;
-
-                    categoryContainer.innerHTML += `
-                        <div class="flex items-center justify-between p-3 bg-sand-50 rounded-xl border border-sand-200">
-                            <div class="min-w-0 flex-1">
-                                <div class="flex justify-between text-xs font-bold text-gray-700 mb-1">
-                                    <span class="truncate">${cat}</span>
-                                    <span>${pctOfTotal.toFixed(0)}%</span>
-                                </div>
-                                <div class="w-full bg-sand-200 h-1.5 rounded-full overflow-hidden">
-                                    <div class="bg-sage-500 h-full rounded-full" style="width: ${pctOfTotal}%"></div>
-                                </div>
-                            </div>
-                            <div class="text-right ml-4 shrink-0">
-                                <span class="text-xs font-extrabold text-gray-800">NTD ${amount.toLocaleString()}</span>
-                                <span class="text-[9px] text-gray-400 block font-semibold">≈ Rp ${idrVal.toLocaleString('id-ID', { maximumFractionDigits: 0 })}</span>
-                            </div>
-                        </div>
-                    `;
-                });
-            }
-
-            toggleExpenseModal(true);
-            lucide.createIcons();
-        }
-
-        // =============================================
-        // FINANCE RENDER & LOGIC
-        // =============================================
-        function setTransactionType(type) {
-            state.activeTxType = type;
-            const btnExpense = document.getElementById('btn-type-expense');
-            const btnIncome = document.getElementById('btn-type-income');
-
-            if (type === 'expense') {
-                btnExpense.className = "py-2 rounded-xl text-xs font-bold border border-rose-200 text-rose-600 bg-rose-50 flex items-center justify-center gap-1 transition";
-                btnIncome.className = "py-2 rounded-xl text-xs font-bold border border-sand-200 text-gray-500 flex items-center justify-center gap-1 transition hover:bg-sand-50";
-            } else {
-                btnExpense.className = "py-2 rounded-xl text-xs font-bold border border-sand-200 text-gray-500 flex items-center justify-center gap-1 transition hover:bg-sand-50";
-                btnIncome.className = "py-2 rounded-xl text-xs font-bold border border-emerald-200 text-emerald-600 bg-emerald-50 flex items-center justify-center gap-1 transition";
-            }
-            updateCategoryOptions();
-        }
-
-        let txFilter = 'all';
-        function filterTx(filter) {
-            txFilter = filter;
-            document.getElementById('btn-tx-all').className = filter === 'all' ? "px-3 py-1 bg-sage-100 text-sage-800 text-xs font-bold rounded-lg transition-all" : "px-3 py-1 bg-transparent hover:bg-sand-50 text-gray-500 text-xs font-semibold rounded-lg transition-all";
-            document.getElementById('btn-tx-expense').className = filter === 'expense' ? "px-3 py-1 bg-rose-100 text-rose-800 text-xs font-bold rounded-lg transition-all" : "px-3 py-1 bg-transparent hover:bg-sand-50 text-gray-500 text-xs font-semibold rounded-lg transition-all";
-            document.getElementById('btn-tx-income').className = filter === 'income' ? "px-3 py-1 bg-emerald-100 text-emerald-800 text-xs font-bold rounded-lg transition-all" : "px-3 py-1 bg-transparent hover:bg-sand-50 text-gray-500 text-xs font-semibold rounded-lg transition-all";
-            
-            renderFinance();
-            lucide.createIcons();
-        }
-
-        function renderFinance() {
-            const currentMonthExpenses = state.transactions
-                .filter(tx => tx.type === 'expense' && tx.date.startsWith('2026-05'))
-                .reduce((sum, tx) => sum + tx.amount, 0);
-
-            document.getElementById('fin-total-spent').innerText = `NTD ${currentMonthExpenses.toLocaleString()}`;
-            
-            const pctUsed = Math.min((currentMonthExpenses / state.budgetLimit) * 100, 100);
-            const finBudgetBar = document.getElementById('fin-budget-bar');
-            
-            finBudgetBar.style.width = `${pctUsed}%`;
-            document.getElementById('fin-budget-pct-used').innerText = `${pctUsed.toFixed(0)}% Spent`;
-            document.getElementById('fin-budget-pct-left').innerText = `${Math.max(100 - pctUsed, 0).toFixed(0)}% Remaining`;
-
-            if (pctUsed > 85) finBudgetBar.className = "bg-rose-500 h-4 rounded-full transition-all duration-500";
-            else if (pctUsed > 60) finBudgetBar.className = "bg-amber-500 h-4 rounded-full transition-all duration-500";
-            else finBudgetBar.className = "bg-sage-500 h-4 rounded-full transition-all duration-500";
-
-            document.getElementById('input-monthly-limit').value = state.budgetLimit;
-            document.getElementById('budget-idr-equivalent').innerText = `≈ Rp ${(state.budgetLimit * state.currentTwdToIdrRate).toLocaleString('id-ID', {maximumFractionDigits: 0})}`;
-
-            // Update newly added finance tab summary fields
-            const todayStr = getTodayDateString();
-            const todayExpenses = state.transactions
-                .filter(tx => tx.type === 'expense' && tx.date === todayStr)
-                .reduce((sum, tx) => sum + tx.amount, 0);
-
-            document.getElementById('fin-spent-today').innerText = `NTD ${todayExpenses.toLocaleString()}`;
-            document.getElementById('fin-spent-today-idr').innerText = `≈ Rp ${(todayExpenses * state.currentTwdToIdrRate).toLocaleString('id-ID', { maximumFractionDigits: 0 })}`;
-            
-            document.getElementById('fin-spent-month').innerText = `NTD ${currentMonthExpenses.toLocaleString()}`;
-            document.getElementById('fin-spent-month-idr').innerText = `≈ Rp ${(currentMonthExpenses * state.currentTwdToIdrRate).toLocaleString('id-ID', { maximumFractionDigits: 0 })}`;
-
-            const logsContainer = document.getElementById('tx-logs-container');
-            logsContainer.innerHTML = '';
-
-            const filteredList = state.transactions.filter(tx => {
-                if (txFilter === 'all') return true;
-                return tx.type === txFilter;
-            }).sort((a,b) => new Date(b.date) - new Date(a.date));
-
-            if (filteredList.length === 0) {
-                logsContainer.innerHTML = `
-                    <div class="text-center py-12 text-gray-400 border border-dashed border-sand-200 rounded-2xl">
-                        <i data-lucide="alert-circle" class="w-8 h-8 mx-auto mb-2 text-gray-300"></i>
-                        <p class="text-sm font-semibold">No registered transaction logs.</p>
-                    </div>
-                `;
-            } else {
-                filteredList.forEach(tx => {
-                    const icon = tx.type === 'income' ? 'trending-up' : 'trending-down';
-                    const iconBg = tx.type === 'income' ? 'bg-emerald-50 text-emerald-600' : 'bg-rose-50 text-rose-600';
-                    const amountSign = tx.type === 'income' ? '+' : '-';
-                    const amountColor = tx.type === 'income' ? 'text-emerald-700' : 'text-rose-700';
-                    const valueIdr = tx.amount * state.currentTwdToIdrRate;
-
-                    logsContainer.innerHTML += `
-                        <div class="flex items-center justify-between p-3.5 bg-sand-50 rounded-2xl border border-sand-200 hover:border-sand-300 transition">
-                            <div class="flex items-center gap-3">
-                                <div class="w-10 h-10 rounded-xl ${iconBg} flex items-center justify-center shrink-0">
-                                    <i data-lucide="${icon}" class="w-5 h-5"></i>
-                                </div>
-                                <div>
-                                    <span class="text-sm font-bold text-gray-700 block leading-snug">${tx.category}</span>
-                                    <span class="text-[10px] text-gray-400 font-semibold block">${tx.notes || 'No notes added'} • ${tx.date}</span>
-                                </div>
-                            </div>
-                            <div class="flex items-center gap-3">
-                                <div class="text-right">
-                                    <span class="text-sm font-extrabold ${amountColor}">${amountSign} NTD ${tx.amount}</span>
-                                    <span class="text-[10px] text-gray-400 block font-semibold">≈ Rp ${valueIdr.toLocaleString('id-ID', { maximumFractionDigits: 0 })}</span>
-                                </div>
-                                <button onclick="deleteTransaction('${tx.id}')" class="text-gray-300 hover:text-rose-600 transition p-1">
-                                    <i data-lucide="trash" class="w-4 h-4"></i>
-                                </button>
-                            </div>
-                        </div>
-                    `;
-                });
-            }
-        }
-
-        function addTransaction(event) {
-            event.preventDefault();
-            const amount = parseFloat(document.getElementById('tx-amount').value);
-            const category = document.getElementById('tx-category').value;
-            const date = document.getElementById('tx-date').value;
-            const notes = document.getElementById('tx-notes').value;
-
-            if (!amount || amount <= 0) {
-                showToast("Transaction amount must exceed 0", false);
-                return;
-            }
-
-            const newTx = {
-                id: Date.now().toString(),
-                type: state.activeTxType,
-                amount,
-                category,
-                date,
-                notes
-            };
-
-            state.transactions.push(newTx);
-            document.getElementById('form-transaction').reset();
-            document.getElementById('tx-date').value = getTodayDateString();
-            
-            showToast("Successfully logged transaction!");
-            renderFinance();
-        }
-
-        function deleteTransaction(id) {
-            state.transactions = state.transactions.filter(tx => tx.id !== id);
-            showToast("Transaction removed.");
-            renderFinance();
-        }
-
-        function clearAllTransactions() {
-            state.transactions = [];
-            showToast("All transaction histories purged!");
-            renderFinance();
-        }
-
-        function updateMonthlyBudgetLimit(val) {
-            const numVal = parseFloat(val);
-            if (numVal > 0) {
-                state.budgetLimit = numVal;
-            }
-        }
-
-        function saveBudgetLimit() {
-            showToast(`Saved monthly limit as NTD ${state.budgetLimit.toLocaleString()}`);
-            renderFinance();
-        }
-
-        // =============================================
-        // PLANNER RENDER LOGIC (COLORS FOR DATES WITH TASKS)
-        // =============================================
-        function changeMonth(direction) {
-            state.calendarMonth += direction;
-            if (state.calendarMonth < 0) {
-                state.calendarMonth = 11;
-                state.calendarYear--;
-            } else if (state.calendarMonth > 11) {
-                state.calendarMonth = 0;
-                state.calendarYear++;
-            }
-            renderPlanner();
-        }
-
-        function renderPlanner() {
-            const months = [
-                "January", "February", "March", "April", "May", "June", 
-                "July", "August", "September", "October", "November", "December"
-            ];
-            
-            document.getElementById('calendar-month-year').innerText = `${months[state.calendarMonth]} ${state.calendarYear}`;
-
-            const firstDayIndex = new Date(state.calendarYear, state.calendarMonth, 1).getDay();
-            const totalDays = new Date(state.calendarYear, state.calendarMonth + 1, 0).getDate();
-
-            const daysGrid = document.getElementById('calendar-days-grid');
-            daysGrid.innerHTML = '';
-
-            for (let i = 0; i < firstDayIndex; i++) {
-                daysGrid.innerHTML += `<div class="p-2.5"></div>`;
-            }
-
-            for (let day = 1; day <= totalDays; day++) {
-                const dayStr = `${state.calendarYear}-${String(state.calendarMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
-                const isSelected = state.selectedDate === dayStr;
-                const hasTasks = state.tasks.some(t => t.date === dayStr);
-
-                // Highlight background color if task is registered on this day
-                let activeClass = "";
-                if (isSelected) {
-                    activeClass = "bg-sage-500 text-white font-extrabold shadow-md scale-105";
-                } else if (hasTasks) {
-                    activeClass = "bg-amber-100 text-amber-900 font-bold border border-amber-300 hover:bg-amber-200";
+            systemState.transactions.forEach(tx => {
+                if (tx.type === 'income') {
+                    totalBalanceNTD += tx.amount;
                 } else {
-                    activeClass = "bg-white text-gray-700 hover:bg-sand-50";
+                    totalBalanceNTD -= tx.amount;
+                    if (tx.date.startsWith(targetMonthStr)) {
+                        totalSpentThisMonthNTD += tx.amount;
+                    }
+                    if (tx.date === targetTodayStr) {
+                        totalSpentTodayNTD += tx.amount;
+                    }
                 }
+            });
 
-                daysGrid.innerHTML += `
-                    <button onclick="selectPlannerDate('${dayStr}')" class="p-2.5 rounded-xl text-xs transition-all duration-200 relative ${activeClass}">
-                        ${day}
-                    </button>
-                `;
-            }
+            // Update Dash Cards UI elements
+            document.getElementById('dashTotalBalanceNTD').innerText = `NTD ${totalBalanceNTD.toLocaleString()}`;
+            document.getElementById('dashTotalBalanceIDR').innerText = `Rp ${(Math.round(totalBalanceNTD * systemState.exchangeRate)).toLocaleString('id-ID')}`;
 
-            const dOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-            const activeDateObj = new Date(state.selectedDate);
-            document.getElementById('planner-selected-date-str').innerText = activeDateObj.toLocaleDateString('en-US', dOptions);
+            document.getElementById('quickSpentTodayNTD').innerText = `${totalSpentTodayNTD.toLocaleString()} NTD`;
+            document.getElementById('quickSpentTodayIDR').innerText = `Rp ${(Math.round(totalSpentTodayNTD * systemState.exchangeRate)).toLocaleString('id-ID')}`;
+            document.getElementById('quickSpentMonthNTD').innerText = `${totalSpentThisMonthNTD.toLocaleString()} NTD`;
+            document.getElementById('quickSpentMonthIDR').innerText = `Rp ${(Math.round(totalSpentThisMonthNTD * systemState.exchangeRate)).toLocaleString('id-ID')}`;
 
-            renderPlannerTasks();
-        }
+            // Calculate Budget Threshold percentage bounds
+            const limit = systemState.monthlyBudgetLimit;
+            const remaining = limit - totalSpentThisMonthNTD;
+            const percent = limit > 0 ? Math.min(Math.round((totalSpentThisMonthNTD / limit) * 100), 100) : 0;
 
-        function selectPlannerDate(dateStr) {
-            state.selectedDate = dateStr;
-            renderPlanner();
-        }
+            document.getElementById('budgetPercentLabel').innerText = `${percent}%`;
+            document.getElementById('budgetProgressBar').style.width = `${percent}%`;
+            document.getElementById('budgetLimitText').innerText = `${limit.toLocaleString()} NTD`;
+            document.getElementById('budgetSpentText').innerText = `${totalSpentThisMonthNTD.toLocaleString()} NTD`;
+            document.getElementById('budgetRemainingText').innerText = `${remaining.toLocaleString()} NTD`;
 
-        function renderPlannerTasks() {
-            const tasksContainer = document.getElementById('planner-tasks-container');
-            tasksContainer.innerHTML = '';
-
-            const dayTasks = state.tasks.filter(t => t.date === state.selectedDate)
-                .sort((a,b) => a.startTime.localeCompare(b.startTime));
-
-            if (dayTasks.length === 0) {
-                tasksContainer.innerHTML = `
-                    <div class="text-center py-10 text-gray-400">
-                        <i data-lucide="check-check" class="w-8 h-8 mx-auto mb-2 text-gray-300"></i>
-                        <p class="text-xs font-semibold">Clear slate! No tasks scheduled today.</p>
-                    </div>
-                `;
+            // Adjust Bar Graph Threshold warning colors
+            if (percent > 85) {
+                document.getElementById('budgetProgressBar').className = "bg-red-500 h-3 rounded-full transition-all duration-500";
+            } else if (percent > 65) {
+                document.getElementById('budgetProgressBar').className = "bg-amber-500 h-3 rounded-full transition-all duration-500";
             } else {
-                dayTasks.forEach(task => {
-                    const isChecked = task.completed ? 'checked' : '';
-                    const strikeStyle = task.completed ? 'line-through text-gray-400 font-semibold' : 'text-gray-700 font-bold';
-                    const blockBorder = task.completed ? 'border-emerald-200 bg-emerald-50/50' : 'border-sand-200 bg-sand-50';
-
-                    tasksContainer.innerHTML += `
-                        <div class="flex items-center justify-between p-3 rounded-2xl border ${blockBorder} transition">
-                            <div class="flex items-center gap-2.5">
-                                <input type="checkbox" ${isChecked} onchange="toggleTaskStatus('${task.id}')" class="w-4 h-4 rounded text-sage-600 focus:ring-sage-500 border-sand-300">
-                                <div>
-                                    <span class="text-xs ${strikeStyle} block leading-snug">${task.title}</span>
-                                    <span class="text-[9px] text-gray-400 font-semibold flex items-center gap-1 mt-0.5">
-                                        <i data-lucide="clock" class="w-2.5 h-2.5"></i> ${task.startTime} - ${task.endTime}
-                                    </span>
-                                </div>
-                            </div>
-                            <button onclick="deleteTask('${task.id}')" class="text-gray-300 hover:text-rose-500 transition p-1">
-                                <i data-lucide="x" class="w-4 h-4"></i>
-                            </button>
-                        </div>
-                    `;
-                });
+                document.getElementById('budgetProgressBar').className = "bg-sage-500 h-3 rounded-full transition-all duration-500";
             }
+
+            // Sync Value Outputs to Currency Conversions
+            const quickNtd = parseFloat(document.getElementById('quickNtdInput').value) || 0;
+            document.getElementById('quickIdrOutput').value = Math.round(quickNtd * systemState.exchangeRate).toLocaleString('id-ID');
+
+            // Sub-render loops
+            renderRecentTransactionsTable();
+            renderProductivityTimeline();
+            renderGoalsManagementView();
+            renderSystemCalendarStructure();
+        }
+
+        function updateMonthlyLimitThreshold() {
+            const val = parseFloat(document.getElementById('monthlyThresholdInput').value) || 0;
+            updateStateAndSync('monthlyBudgetLimit', val);
+        }
+
+        // Transactions Core Engine Logics
+        function createNewTransactionEntry() {
+            const type = document.getElementById('txType').value;
+            const desc = document.getElementById('txDesc').value.trim() || 'Untitled Entry';
+            const category = document.getElementById('txCategory').value;
+            const amount = parseFloat(document.getElementById('txAmount').value) || 0;
+            const date = document.getElementById('txDate').value || '2026-05-18';
+
+            if(amount <= 0) return;
+
+            const newTx = { id: Date.now(), type, desc, category, amount, date };
+            const updatedTransactions = [newTx, ...systemState.transactions];
+            updateStateAndSync('transactions', updatedTransactions);
+
+            // Clean inputs
+            document.getElementById('txDesc').value = '';
+            document.getElementById('txAmount').value = '';
+        }
+
+        function deleteTransactionRecord(id) {
+            const updatedTransactions = systemState.transactions.filter(t => t.id !== id);
+            updateStateAndSync('transactions', updatedTransactions);
+        }
+
+        function clearAllTransactionsHistory() {
+            if(confirm("Are you sure you want to completely wipe out financial statement histories?")) {
+                updateStateAndSync('transactions', []);
+            }
+        }
+
+        function renderRecentTransactionsTable() {
+            const table = document.getElementById('financeLedgerTableBody');
+            const miniTable = document.getElementById('dashRecentTransactionsTable');
+            table.innerHTML = '';
+            miniTable.innerHTML = '';
+
+            // Render main ledger split rows
+            systemState.transactions.forEach(tx => {
+                const isExpense = tx.type === 'expense';
+                const amtClass = isExpense ? "text-red-600 font-semibold" : "text-green-600 font-semibold";
+                const prefix = isExpense ? "-" : "+";
+
+                table.innerHTML += `
+                    <tr class="hover:bg-sand-50">
+                        <td class="py-3">${tx.date}</td>
+                        <td class="py-3 font-medium text-gray-800">${tx.desc}</td>
+                        <td class="py-3"><span class="bg-sand-100 text-sand-800 px-2 py-0.5 rounded-md text-[10px] font-medium">${tx.category}</span></td>
+                        <td class="py-3 text-right ${amtClass}">${prefix}${tx.amount.toLocaleString()}</td>
+                        <td class="py-3 text-center">
+                            <button onclick="deleteTransactionRecord(${tx.id})" class="text-gray-300 hover:text-red-500 transition-colors"><i data-lucide="trash" class="w-3.5 h-3.5 mx-auto"></i></button>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            // Render small preview table block (Limit max 3 logs visibility)
+            systemState.transactions.slice(0, 3).forEach(tx => {
+                const isExpense = tx.type === 'expense';
+                const amtClass = isExpense ? "text-red-600" : "text-green-600";
+                const prefix = isExpense ? "-" : "+";
+
+                miniTable.innerHTML += `
+                    <tr class="border-b border-sand-50">
+                        <td class="py-2.5 font-medium text-gray-700 max-w-[120px] truncate">${tx.desc}</td>
+                        <td class="py-2.5"><span class="text-[10px] text-gray-400">${tx.category}</span></td>
+                        <td class="py-2.5 text-right font-bold text-[11px] ${amtClass}">${prefix}${tx.amount}</td>
+                    </tr>
+                `;
+            });
             lucide.createIcons();
         }
 
-        function addTask(event) {
-            event.preventDefault();
-            const title = document.getElementById('task-title').value;
-            const startTime = document.getElementById('task-time-start').value;
-            const endTime = document.getElementById('task-time-end').value;
+        // Productivity Architecture Engine Engine Logics
+        function createNewAgendaTask() {
+            const title = document.getElementById('taskTitle').value.trim() || 'Untitled Assignment';
+            const date = document.getElementById('taskDate').value || '2026-05-18';
+            const start = document.getElementById('taskStartTime').value || '09:00';
+            const end = document.getElementById('taskEndTime').value || '10:00';
 
-            if (startTime >= endTime) {
-                showToast("Start time must precede the end time!", false);
-                return;
-            }
+            const newTask = { id: Date.now(), title, date, start, end, done: false };
+            const updatedTasks = [newTask, ...systemState.tasks];
+            updateStateAndSync('tasks', updatedTasks);
 
-            const newTask = {
-                id: Date.now().toString(),
-                title,
-                date: state.selectedDate,
-                startTime,
-                endTime,
-                completed: false
-            };
-
-            state.tasks.push(newTask);
-            document.getElementById('form-task').reset();
-            
-            showToast("Productivity task saved!");
-            renderPlanner();
+            document.getElementById('taskTitle').value = '';
         }
 
         function toggleTaskStatus(id) {
-            const task = state.tasks.find(t => t.id === id);
-            if (task) {
-                task.completed = !task.completed;
-                showToast(task.completed ? "Marked as completed!" : "Reverted to pending state.");
-                renderApp();
+            const updatedTasks = systemState.tasks.map(t => t.id === id ? { ...t, done: !t.done } : t);
+            updateStateAndSync('tasks', updatedTasks);
+        }
+
+        function deleteTaskRecord(id) {
+            const updatedTasks = systemState.tasks.filter(t => t.id !== id);
+            updateStateAndSync('tasks', updatedTasks);
+        }
+
+        function clearAllTasksHistory() {
+            if(confirm("Wipe completely all checklist agenda matrices?")) {
+                updateStateAndSync('tasks', []);
             }
         }
 
-        function deleteTask(id) {
-            state.tasks = state.tasks.filter(t => t.id !== id);
-            showToast("Task removed from plan.");
-            renderPlanner();
-        }
+        function renderProductivityTimeline() {
+            const container = document.getElementById('todoTimelineContainer');
+            const dashShortlist = document.getElementById('dashAgendaShortlist');
+            container.innerHTML = '';
+            dashShortlist.innerHTML = '';
 
-        // =============================================
-        // GOALS TRACKER RENDER LOGIC
-        // =============================================
-        function toggleGoalForm(show) {
-            const form = document.getElementById('add-goal-form-wrapper');
-            if (show) {
-                form.classList.remove('hidden');
-            } else {
-                form.classList.add('hidden');
-            }
-        }
-
-        function renderGoals() {
-            const goalsContainer = document.getElementById('goals-grid-container');
-            goalsContainer.innerHTML = '';
-
-            if (state.goals.length === 0) {
-                goalsContainer.innerHTML = `
-                    <div class="col-span-full text-center py-16 bg-white rounded-3xl border border-sand-200 text-gray-400">
-                        <i data-lucide="target" class="w-10 h-10 mx-auto mb-3 text-gray-300"></i>
-                        <p class="text-sm font-semibold">No target goals defined yet.</p>
-                        <p class="text-xs text-gray-400 mt-1">Add your financial dreams above!</p>
-                    </div>
-                `;
-            } else {
-                state.goals.forEach(goal => {
-                    const percentage = Math.min((goal.current / goal.target) * 100, 100);
-                    const remaining = Math.max(goal.target - goal.current, 0);
-                    const remainingIdr = remaining * state.currentTwdToIdrRate;
-
-                    goalsContainer.innerHTML += `
-                        <div class="bg-white p-6 rounded-3xl border border-sand-200 shadow-sm flex flex-col justify-between space-y-4">
-                            <div>
-                                <div class="flex justify-between items-start">
-                                    <h4 class="font-bold text-gray-800 text-sm leading-tight">${goal.title}</h4>
-                                    <button onclick="deleteGoal('${goal.id}')" class="text-gray-300 hover:text-rose-500 transition">
-                                        <i data-lucide="trash-2" class="w-4 h-4"></i>
-                                    </button>
-                                </div>
-                                <span class="text-[10px] text-gray-400 mt-0.5 block font-semibold">Target: NTD ${goal.target.toLocaleString()}</span>
-                            </div>
-
-                            <!-- Progress layout -->
-                            <div class="space-y-1.5">
-                                <div class="flex justify-between text-xs font-bold text-sage-800">
-                                    <span>Collected</span>
-                                    <span>${percentage.toFixed(0)}%</span>
-                                </div>
-                                <div class="w-full bg-sand-100 h-2.5 rounded-full overflow-hidden">
-                                    <div class="bg-sage-500 h-2.5 rounded-full" style="width: ${percentage}%"></div>
-                                </div>
-                                <div class="flex justify-between text-[11px] text-gray-400 font-semibold pt-1">
-                                    <span>NTD ${goal.current.toLocaleString()}</span>
-                                    <span>Left: NTD ${remaining.toLocaleString()}</span>
-                                </div>
-                            </div>
-
-                            <!-- Shortage values displaying both NTD and IDR -->
-                            <div class="pt-3 border-t border-sand-100 flex flex-col justify-center space-y-2">
-                                <div class="text-[11px] font-bold text-gray-500 bg-sand-50 p-2 rounded-xl border border-sand-200">
-                                    <span class="text-gray-400 block text-[9px] uppercase tracking-wider font-semibold">Remaining Shortage</span>
-                                    <span class="text-rose-600 block">NTD ${remaining.toLocaleString()}</span>
-                                    <span class="text-rose-500/80 block text-[10px] mt-0.5">≈ Rp ${remainingIdr.toLocaleString('id-ID', {maximumFractionDigits: 0})}</span>
-                                </div>
-                                <div class="flex gap-1.5 justify-end">
-                                    <button onclick="adjustGoalProgress('${goal.id}', -500)" class="px-2.5 py-1 border border-sand-200 rounded-lg hover:bg-sand-50 text-[10px] font-extrabold transition">-500</button>
-                                    <button onclick="adjustGoalProgress('${goal.id}', 500)" class="px-2.5 py-1 bg-sage-500 hover:bg-sage-600 text-white rounded-lg text-[10px] font-extrabold transition shadow-sm">+500</button>
-                                </div>
-                            </div>
-                        </div>
-                    `;
-                });
-            }
-            lucide.createIcons();
-        }
-
-        function addGoal(event) {
-            event.preventDefault();
-            const title = document.getElementById('goal-title').value;
-            const target = parseFloat(document.getElementById('goal-target').value);
-            const current = parseFloat(document.getElementById('goal-current').value);
-
-            if (target <= 0) {
-                showToast("Savings target must exceed 0", false);
+            if (systemState.tasks.length === 0) {
+                container.innerHTML = `<p class="text-xs text-gray-400 text-center py-6">Timeline empty. Schedule assignments above.</p>`;
+                dashShortlist.innerHTML = `<p class="text-[11px] text-gray-400 py-2">No focus objectives set.</p>`;
                 return;
             }
 
-            const newGoal = {
-                id: Date.now().toString(),
-                title,
-                target,
-                current: Math.min(current, target)
-            };
+            systemState.tasks.forEach(t => {
+                const isChecked = t.done ? "checked" : "";
+                const titleStyle = t.done ? "line-through text-gray-300" : "font-medium text-gray-700";
+                const badgeStyle = t.done ? "bg-green-50 text-green-700" : "bg-amber-50 text-amber-700";
+                const labelText = t.done ? "Done" : "Pending";
 
-            state.goals.push(newGoal);
-            document.getElementById('form-goal').reset();
-            toggleGoalForm(false);
-            
-            showToast("Dream goal configured!");
-            renderGoals();
+                container.innerHTML += `
+                    <div class="flex items-start justify-between p-3 bg-sand-50 rounded-xl border border-sand-200/60 hover:border-sage-200 transition-all">
+                        <div class="flex items-start space-x-3">
+                            <input type="checkbox" ${isChecked} onclick="toggleTaskStatus(${t.id})" class="mt-1 accent-sage-500 rounded cursor-pointer">
+                            <div>
+                                <h5 class="text-xs ${titleStyle}">${t.title}</h5>
+                                <p class="text-[10px] text-gray-400 font-medium flex items-center mt-0.5"><i data-lucide="clock" class="w-3 h-3 mr-1"></i> ${t.date} &bull; ${t.start} - ${t.end}</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <span class="text-[9px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider ${badgeStyle}">${labelText}</span>
+                            <button onclick="deleteTaskRecord(${t.id})" class="text-gray-300 hover:text-red-500"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            // Dash Shortlist view logic pipeline mappings (limit view item logs length)
+            systemState.tasks.slice(0, 2).forEach(t => {
+                const isChecked = t.done ? "checked" : "";
+                const titleStyle = t.done ? "line-through text-gray-300" : "font-medium text-gray-700";
+                const badgeStyle = t.done ? "bg-green-50 text-green-600" : "bg-amber-50 text-amber-600";
+                const labelText = t.done ? "Done" : "Pending";
+
+                dashShortlist.innerHTML += `
+                    <div class="flex items-center justify-between p-2 bg-sand-50/50 rounded-xl border border-sand-100 text-left">
+                        <div class="flex items-center space-x-2 truncate">
+                            <input type="checkbox" ${isChecked} onclick="toggleTaskStatus(${t.id})" class="accent-sage-500 rounded scale-90">
+                            <div class="truncate">
+                                <p class="text-[11px] ${titleStyle} truncate max-w-[120px]">${t.title}</p>
+                                <span class="text-[9px] text-gray-400 block">${t.start} - ${t.end}</span>
+                            </div>
+                        </div>
+                        <span class="text-[8px] font-bold px-1.5 py-0.5 rounded uppercase ${badgeStyle}">${labelText}</span>
+                    </div>
+                `;
+            });
+            lucide.createIcons();
         }
 
-        function adjustGoalProgress(id, amount) {
-            const goal = state.goals.find(g => g.id === id);
-            if (goal) {
-                goal.current = Math.max(0, Math.min(goal.current + amount, goal.target));
-                if (goal.current === goal.target) {
-                    showToast(`🎉 Outstanding! You reached 100% of "${goal.title}"!`);
+        // Algorithm calendar generation models logic
+        function renderSystemCalendarStructure() {
+            const grid = document.getElementById('calendarDaysGrid');
+            grid.innerHTML = '';
+
+            // Static evaluation parameters bounds forced to May 2026 for alignment
+            const year = 2026;
+            const month = 4; // May (0-indexed)
+
+            // Find all dates that have at least one active task
+            const activeDates = systemState.tasks.map(t => t.date);
+
+            const firstDayIndex = new Date(year, month, 1).getDay();
+            const totalDaysInMonth = new Date(year, month + 1, 0).getDate();
+
+            // Render structural layout blanks padding columns
+            for (let i = 0; i < firstDayIndex; i++) {
+                grid.innerHTML += `<div class="py-2 text-transparent">0</div>`;
+            }
+
+            // Fill exact matrix elements days cells bounds
+            for (let day = 1; day <= totalDaysInMonth; day++) {
+                const currentFormattedDate = `2026-05-${day.toString().padStart(2, '0')}`;
+                const isToday = day === 18;
+                
+                // Check if this date has any activities/tasks scheduled
+                const hasEvent = activeDates.includes(currentFormattedDate);
+                let dayClass = "py-2 rounded-xl transition-all font-medium cursor-pointer hover:bg-sand-100 text-gray-700 ";
+                
+                if (isToday) {
+                    dayClass += "bg-sage-800 text-white hover:bg-sage-900 font-bold shadow-sm ";
+                } else if (hasEvent) {
+                    dayClass += "calendar-has-event "; // Apply beautiful warm-gold color palette completely
                 } else {
-                    showToast(`Updated progress: ${amount > 0 ? '+' : ''}NTD ${amount}`);
+                    dayClass += "bg-sand-50/50 ";
                 }
-                renderGoals();
+
+                grid.innerHTML += `<div class="${dayClass}" title="${hasEvent ? 'Tasks scheduled' : ''}">${day}</div>`;
             }
         }
 
-        function deleteGoal(id) {
-            state.goals = state.goals.filter(g => g.id !== id);
-            showToast("Goal removed.");
-            renderGoals();
+        function navigateCalendarMonth(dir) {
+            alert("This system template configuration is fixed to May 2026 operations pipeline view.");
+        }
+
+        // Goals Management Framework Engine Logics
+        function createNewGoalMilestone() {
+            const title = document.getElementById('goalTitle').value.trim() || 'Untitled Goal';
+            const target = parseFloat(document.getElementById('goalTargetNTD').value) || 0;
+            const current = parseFloat(document.getElementById('goalCurrentNTD').value) || 0;
+
+            if(target <= 0) return;
+
+            const newGoal = { id: Date.now(), title, target, current };
+            const updatedGoals = [...systemState.goals, newGoal];
+            updateStateAndSync('goals', updatedGoals);
+
+            document.getElementById('goalTitle').value = '';
+            document.getElementById('goalTargetNTD').value = '';
+            document.getElementById('goalCurrentNTD').value = '';
+        }
+
+        function adjustGoalFundAllocation(id, delta) {
+            const updatedGoals = systemState.goals.map(g => {
+                if (g.id === id) {
+                    const nextVal = Math.max(0, Math.min(g.current + delta, g.target));
+                    return { ...g, current: nextVal };
+                }
+                return g;
+            });
+            updateStateAndSync('goals', updatedGoals);
+        }
+
+        function deleteGoalMilestone(id) {
+            const updatedGoals = systemState.goals.filter(g => g.id !== id);
+            updateStateAndSync('goals', updatedGoals);
+        }
+
+        function renderGoalsManagementView() {
+            const container = document.getElementById('goalsHubGridContainer');
+            const dashOverview = document.getElementById('dashGoalsOverviewContainer');
+            container.innerHTML = '';
+            dashOverview.innerHTML = '';
+
+            systemState.goals.forEach(g => {
+                const percent = Math.min(Math.round((g.current / g.target) * 100), 100);
+                const shortageNTD = g.target - g.current;
+                const shortageIDR = Math.round(shortageNTD * systemState.exchangeRate);
+
+                // Main Section Configuration UI Layouts View
+                container.innerHTML += `
+                    <div class="bg-sand-50 border border-sand-200 rounded-2xl p-4 flex flex-col justify-between hover:border-sage-300 transition-all shadow-sm">
+                        <div>
+                            <div class="flex justify-between items-start mb-2">
+                                <h4 class="text-xs font-bold text-gray-800 tracking-tight max-w-[140px] truncate">${g.title}</h4>
+                                <button onclick="deleteGoalMilestone(${g.id})" class="text-gray-300 hover:text-red-500"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                            </div>
+                            <div class="flex justify-between items-baseline text-[10px] text-gray-400 mb-1">
+                                <span>Progress Matrix</span>
+                                <span class="font-bold text-sage-800">${percent}%</span>
+                            </div>
+                            <div class="w-full bg-sand-200 rounded-full h-2 overflow-hidden mb-3">
+                                <div class="bg-sage-500 h-2 rounded-full" style="width: ${percent}%"></div>
+                            </div>
+                            <div class="bg-white border border-sand-100 rounded-xl p-2 mb-3 text-[10px] space-y-0.5">
+                                <p class="text-gray-400 font-medium">Deficiency Shortage:</p>
+                                <div class="flex justify-between font-semibold text-gray-700">
+                                    <span>${shortageNTD.toLocaleString()} NTD</span>
+                                    <span class="text-sage-600">Rp ${shortageIDR.toLocaleString('id-ID')}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between border-t border-sand-200/60 pt-3 mt-1">
+                            <span class="text-[10px] font-bold text-gray-400">${g.current.toLocaleString()} / ${g.target.toLocaleString()}</span>
+                            <div class="flex space-x-1">
+                                <button onclick="adjustGoalFundAllocation(${g.id}, -500)" class="bg-white border border-sand-200 text-gray-600 text-[10px] font-bold px-2 py-1 rounded-lg hover:bg-sand-100">-500</button>
+                                <button onclick="adjustGoalFundAllocation(${g.id}, 500)" class="bg-sage-100 border border-sage-200 text-sage-800 text-[10px] font-bold px-2 py-1 rounded-lg hover:bg-sage-200">+500</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                // Render Dashboard summary subitems lists arrays metrics maps
+                dashOverview.innerHTML += `
+                    <div>
+                        <div class="flex justify-between text-[11px] font-medium mb-1">
+                            <span class="text-gray-700 truncate max-w-[150px]">${g.title}</span>
+                            <span class="text-gray-500 font-bold">${percent}%</span>
+                        </div>
+                        <div class="w-full bg-sand-100 rounded-full h-1.5 overflow-hidden">
+                            <div class="bg-sage-500 h-1.5 rounded-full" style="width: ${percent}%"></div>
+                        </div>
+                    </div>
+                `;
+            });
+            lucide.createIcons();
+        }
+
+        // Overlay Analytical Engine Chart Modals Logics
+        function openAnalyzerModal() {
+            document.getElementById('analyzerModal').classList.remove('hidden');
+            
+            const barsContainer = document.getElementById('analyzerChartBarsContainer');
+            const distributionContainer = document.getElementById('analyzerCategoryDistributionList');
+            barsContainer.innerHTML = '';
+            distributionContainer.innerHTML = '';
+
+            // 1. Structural calculation loop map configurations mapping day expenditures arrays
+            let dailyExpenditureWeightsMap = Array(32).fill(0);
+            let categoryDistributionWeightsMap = {};
+            EXPENSE_CATEGORIES.forEach(c => categoryDistributionWeightsMap[c] = 0);
+
+            systemState.transactions.forEach(tx => {
+                if (tx.type === 'expense' && tx.date.startsWith("2026-05")) {
+                    const dayParts = parseInt(tx.date.split('-')[2]) || 1;
+                    dailyExpenditureWeightsMap[dayParts] += tx.amount;
+                    
+                    if (categoryDistributionWeightsMap[tx.category] !== undefined) {
+                        categoryDistributionWeightsMap[tx.category] += tx.amount;
+                    }
+                }
+            });
+
+            // Find peak metrics index bounds to compute percentage ratios scales
+            const peakWeightMetric = Math.max(...dailyExpenditureWeightsMap, 100);
+
+            // Construct architectural layout grid bars charts panels elements
+            for (let day = 1; day <= 31; day++) {
+                const amt = dailyExpenditureWeightsMap[day];
+                const heightPercentage = Math.min(Math.max((amt / peakWeightMetric) * 100, amt > 0 ? 8 : 2), 100);
+                const barColor = amt > 0 ? "bg-sage-500 hover:bg-sage-600" : "bg-sand-200/50";
+                
+                barsContainer.innerHTML += `
+                    <div class="flex-1 ${barColor} rounded-t-sm transition-all relative group cursor-pointer" style="height: ${heightPercentage}%" title="Day ${day}: ${amt} NTD">
+                        <div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 bg-sage-900 text-white text-[9px] font-bold px-2 py-1 rounded shadow-md opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap z-20">
+                            Day ${day}: ${amt} NTD
+                        </div>
+                    </div>
+                `;
+            }
+
+            // 2. Render distribution horizontal item rows lists charts metrics splits elements maps
+            let totalOverallSpendingAmount = Object.values(categoryDistributionWeightsMap).reduce((a, b) => a + b, 0);
+
+            EXPENSE_CATEGORIES.forEach(cat => {
+                const spendingAmtNTD = categoryDistributionWeightsMap[cat];
+                const spendingAmtIDR = Math.round(spendingAmtNTD * systemState.exchangeRate);
+                const sharePercent = totalOverallSpendingAmount > 0 ? Math.round((spendingAmtNTD / totalOverallSpendingAmount) * 100) : 0;
+
+                distributionContainer.innerHTML += `
+                    <div>
+                        <div class="flex justify-between text-xs font-medium mb-1">
+                            <span class="text-gray-700">${cat}</span>
+                            <div class="space-x-2 text-right">
+                                <span class="text-gray-400">${spendingAmtNTD.toLocaleString()} NTD</span>
+                                <span class="text-sage-600 font-semibold">Rp ${spendingAmtIDR.toLocaleString('id-ID')}</span>
+                                <span class="text-gray-300">|</span>
+                                <span class="font-bold text-gray-500">${sharePercent}%</span>
+                            </div>
+                        </div>
+                        <div class="w-full bg-sand-100 rounded-full h-1.5 overflow-hidden">
+                            <div class="bg-sage-500 h-1.5 rounded-full" style="width: ${sharePercent}%"></div>
+                        </div>
+                    </div>
+                `;
+            });
+            lucide.createIcons();
+        }
+
+        function closeAnalyzerModal() {
+            document.getElementById('analyzerModal').classList.add('hidden');
         }
     </script>
 </body>
