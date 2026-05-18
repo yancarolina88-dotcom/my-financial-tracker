@@ -1,0 +1,1523 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.4">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;Carol's Personal Hub - Finance &amp; Productivity&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Tailwind CSS --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Google Fonts: Inter --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Lucide Icons --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://unpkg.com/lucide@latest"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-family: 'Inter', sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: #F7F5F0; /* Soft Warm Cream */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* Custom scrollbar for premium aesthetics */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>::-webkit-scrollbar {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 6px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>height: 6px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>::-webkit-scrollbar-track {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #F1EFEA;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>::-webkit-scrollbar-thumb {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #C4C0B5;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>::-webkit-scrollbar-thumb:hover {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #8FA882;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.active-tab {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: #E6EDE3; /* Pastel Sage Soft */</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #3E4E3B; /* Deep Sage Green */</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-weight: 600;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>tailwind.config = {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>theme: {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>extend: {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>colors: {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>sage: {</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>50: '#F5F7F4',</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>100: '#E6EDE3',</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>200: '#CDDCC9',</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>500: '#8FA882',</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>600: '#7B946E',</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>800: '#3E4E3B',</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>900: '#2E3D2C'</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>sand: {</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>50: '#FAF8F5',</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>100: '#F4EFE6',</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>200: '#E8E3D5',</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>300: '#DCD4C0',</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>800: '#4A463C'</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body class="text-sand-800 antialiased min-h-screen flex flex-col md:flex-row"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Sidebar Navigation --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;aside class="w-full md:w-64 bg-white border-b md:border-b-0 md:border-r border-sand-200 flex flex-col justify-between shrink-0 z-10"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="p-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- App Logo &amp; Branding (Customizable Username) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="bg-sand-50 p-4 rounded-2xl border border-sand-200 mb-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex items-center gap-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="w-10 h-10 rounded-xl bg-sage-500 text-white flex items-center justify-center shrink-0 shadow-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;i data-lucide="user" class="w-5 h-5"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="min-w-0 flex-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;label class="block text-[9px] uppercase tracking-wider text-gray-400 font-bold"&gt;Workspace Profile&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;input type="text" id="username-input" value="Carol" class="font-bold text-sm text-sage-800 bg-transparent border-b border-dashed border-sand-300 focus:border-sage-500 focus:outline-none w-full py-0.5" oninput="handleUsernameChange(this.value)" title="Click to customize your name"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- Navigation Links --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;nav class="space-y-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button onclick="switchTab('dashboard')" id="nav-dashboard" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm transition-all text-gray-600 hover:bg-sand-50 active-tab"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;i data-lucide="layout-dashboard" class="w-4 h-4"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span&gt;Dashboard&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button onclick="switchTab('finance')" id="nav-finance" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm transition-all text-gray-600 hover:bg-sand-50"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;i data-lucide="wallet" class="w-4 h-4"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span&gt;NTD Finance&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button onclick="switchTab('planner')" id="nav-planner" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm transition-all text-gray-600 hover:bg-sand-50"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;i data-lucide="calendar" class="w-4 h-4"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span&gt;Planner &amp; Tasks&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button onclick="switchTab('goals')" id="nav-goals" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm transition-all text-gray-600 hover:bg-sand-50"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;i data-lucide="target" class="w-4 h-4"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span&gt;Goals &amp; Dreams&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/nav&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Exchange Rate Summary Footer Widget --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="p-4 m-4 bg-sage-50 rounded-2xl border border-sage-100"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="flex items-center justify-between mb-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;span class="text-xs font-semibold text-sage-800 uppercase tracking-wider"&gt;Exchange Rate&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-medium bg-sage-200 text-sage-800 animate-pulse"&gt;Live&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="flex items-baseline gap-1.5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;span class="text-xs text-gray-500"&gt;1 NTD ≈&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;span id="sidebar-rate-display" class="text-sm font-bold text-sage-900"&gt;Rp 495.00&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="text-[10px] text-gray-400 mt-1"&gt;Automatically synced rate&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/aside&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Main Content Panel --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;main class="flex-1 overflow-y-auto h-screen p-4 md:p-8 max-w-6xl mx-auto w-full"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Interactive Toast Notification --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="toast" class="fixed top-5 right-5 z-50 bg-white border border-sand-200 shadow-lg rounded-2xl p-4 flex items-center gap-3 transition-all transform translate-y-[-100px] opacity-0 pointer-events-none"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="toast-icon" class="w-8 h-8 rounded-lg bg-sage-100 text-sage-600 flex items-center justify-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;i data-lucide="check" class="w-4 h-4"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p id="toast-msg" class="text-sm font-medium text-sand-800"&gt;Successfully updated!&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Interactive Expense Breakdown Modal --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="expense-modal" class="fixed inset-0 z-50 bg-sand-900/40 backdrop-blur-sm flex items-center justify-center p-4 opacity-0 pointer-events-none transition-all duration-300"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="bg-white rounded-3xl border border-sand-200 shadow-2xl w-full max-w-2xl overflow-hidden max-h-[85vh] flex flex-col transform scale-95 transition-all duration-300" id="expense-modal-content"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Modal Header --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="p-6 border-b border-sand-100 flex justify-between items-center bg-sand-50"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h3 class="font-extrabold text-lg text-sage-800 flex items-center gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;i data-lucide="bar-chart-3" class="w-5 h-5 text-sage-500"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>Expenses Analyzer</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="text-xs text-gray-400 font-medium"&gt;Detailed daily &amp; monthly expenditure details&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button onclick="toggleExpenseModal(false)" class="p-1.5 rounded-xl border border-sand-200 hover:bg-white text-gray-500 hover:text-gray-700 transition"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;i data-lucide="x" class="w-5 h-5"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Modal Body --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="p-6 overflow-y-auto space-y-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;!-- Summary Stats Panel --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="grid grid-cols-2 gap-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="bg-rose-50/50 border border-rose-100 p-4 rounded-2xl"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="text-[10px] uppercase font-bold text-rose-500 tracking-wider"&gt;Spent Today&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h4 id="modal-spent-today" class="text-xl font-extrabold text-rose-700 mt-1"&gt;NTD 0&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span id="modal-spent-today-idr" class="text-xs text-rose-500/80 font-semibold block mt-0.5"&gt;≈ Rp 0&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="bg-amber-50/50 border border-amber-100 p-4 rounded-2xl"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="text-[10px] uppercase font-bold text-amber-600 tracking-wider"&gt;Spent This Month&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h4 id="modal-spent-month" class="text-xl font-extrabold text-amber-800 mt-1"&gt;NTD 0&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span id="modal-spent-month-idr" class="text-xs text-amber-600/80 font-semibold block mt-0.5"&gt;≈ Rp 0&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;!-- Daily Expenditure Visualizer (Bar Chart) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h4 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-3"&gt;Daily Spending Distribution (May 2026)&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="bg-sand-50 p-4 rounded-2xl border border-sand-200"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;!-- Chart Bars Wrapper --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div id="modal-chart-bars" class="space-y-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;!-- Dynamic progress rows injected here --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;!-- Category Breakdown --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h4 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-3"&gt;Spending Category Distribution&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div id="modal-category-list" class="space-y-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;!-- Dynamic category breakdown rows here --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Modal Footer --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="p-4 bg-sand-50 border-t border-sand-100 flex justify-between items-center text-[11px] text-gray-400"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span&gt;Exchange rate: &lt;strong id="modal-rate-stamp"&gt;1 NTD = Rp 495&lt;/strong&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button onclick="toggleExpenseModal(false)" class="bg-sage-600 hover:bg-sage-700 text-white font-bold px-4 py-2 rounded-xl transition shadow-sm"&gt;Close Analyzer&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- ============================================= --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- DASHBOARD VIEW --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- ============================================= --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;section id="view-dashboard" class="space-y-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;header class="flex flex-col md:flex-row md:items-center justify-between gap-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h2 class="text-2xl font-extrabold text-sage-800 tracking-tight"&gt;Hello, &lt;span id="welcome-username" class="text-sage-600"&gt;Carol&lt;/span&gt;!&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-sm text-gray-500 font-medium"&gt;Here is your financial status and plan overview for today.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="bg-white px-4 py-2.5 rounded-xl border border-sand-200 flex items-center gap-2.5 text-sm self-start shadow-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;i data-lucide="calendar-days" class="w-4 h-4 text-sage-500"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span id="current-date-string" class="font-semibold text-gray-700"&gt;Monday, May 18, 2026&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- Finance Overview Grid: Fully responsive grid setup to prevent text compression on narrow views --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-6"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Premium Digital Debit-Card styled Balance Box --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="bg-gradient-to-br from-sage-800 to-sage-900 p-5 sm:p-6 rounded-3xl text-white shadow-md relative overflow-hidden flex flex-col justify-between min-h-[160px] min-w-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="absolute -right-4 -bottom-4 w-24 h-24 bg-sage-500/10 rounded-full"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="flex justify-between items-start"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="min-w-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="text-[10px] sm:text-xs font-semibold text-sage-100 uppercase tracking-widest opacity-80 block truncate"&gt;Total Available Balance&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h3 id="dash-balance" class="text-2xl sm:text-3xl font-extrabold mt-2 tracking-tight truncate"&gt;NTD 0.00&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="w-8 h-8 bg-white/10 rounded-lg flex items-center justify-center text-sage-200 shrink-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;i data-lucide="wallet" class="w-4 h-4"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="pt-4 border-t border-white/10 flex justify-between items-center gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span id="dash-balance-idr" class="text-xs text-sage-100 font-medium opacity-90 truncate"&gt;≈ Rp 0&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="text-[9px] uppercase tracking-wider bg-white/20 px-2 py-0.5 rounded text-white font-bold shrink-0"&gt;NTD Wallet&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Monthly Spend vs Budget Card --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="bg-white p-5 sm:p-6 rounded-3xl border border-sand-200 shadow-sm flex flex-col justify-between min-h-[160px] min-w-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex justify-between items-start gap-2 mb-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="min-w-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="text-[10px] sm:text-xs font-semibold text-gray-400 uppercase tracking-wider block truncate"&gt;Remaining Budget&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;h3 id="dash-budget-percent" class="text-xl sm:text-2xl font-extrabold text-sage-800 mt-1 truncate"&gt;100% Available&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span id="dash-budget-badge" class="px-2 py-0.5 text-[9px] font-bold uppercase rounded bg-emerald-50 text-emerald-700 border border-emerald-100 shrink-0"&gt;Safe&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;!-- Progress Bar --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="w-full bg-sand-100 h-2 rounded-full mt-3 overflow-hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div id="dash-budget-bar" class="bg-sage-500 h-2 rounded-full transition-all duration-500" style="width: 100%"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="flex justify-between text-[10px] sm:text-[11px] text-gray-400 font-medium pt-2 border-t border-sand-100 gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span id="dash-total-spent" class="truncate"&gt;Spent: NTD 0&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span id="dash-budget-total" class="truncate"&gt;Limit: NTD 15,000&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Daily &amp; Monthly Spending Summary Card --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="bg-white p-5 sm:p-6 rounded-3xl border border-sand-200 shadow-sm flex flex-col justify-between min-h-[160px] min-w-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="min-w-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex justify-between items-center mb-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="text-[10px] sm:text-xs font-semibold text-gray-400 uppercase tracking-wider block truncate"&gt;Expenses Summary&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;button onclick="openExpenseSummaryAnalyzer()" class="text-[10px] font-bold text-sage-600 hover:text-sage-800 transition flex items-center gap-1 shrink-0" title="Inspect Detailed Expenditures"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>Analyzer &lt;i data-lucide="sparkles" class="w-3 h-3"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="space-y-2.5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="flex justify-between items-center gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="text-[10px] sm:text-[11px] text-gray-500 font-medium truncate"&gt;Spent Today&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="text-right shrink-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span id="dash-spent-today" class="text-xs sm:text-sm font-extrabold text-rose-600 block"&gt;NTD 0&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span id="dash-spent-today-idr" class="text-[9px] text-gray-400 block font-semibold"&gt;≈ Rp 0&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="border-t border-sand-100 my-0.5"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="flex justify-between items-center gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="text-[10px] sm:text-[11px] text-gray-500 font-medium truncate"&gt;Spent This Month&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="text-right shrink-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span id="dash-spent-month" class="text-xs sm:text-sm font-extrabold text-rose-600 block"&gt;NTD 0&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span id="dash-spent-month-idr" class="text-[9px] text-gray-400 block font-semibold"&gt;≈ Rp 0&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="flex items-center justify-between pt-2 border-t border-sand-100 text-[9px] sm:text-[10px] text-gray-400 font-medium gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="truncate"&gt;Real-time stats&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button onclick="openExpenseSummaryAnalyzer()" class="text-sage-600 hover:text-sage-800 transition font-bold uppercase tracking-wider text-[9px]"&gt;View Breakdown&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Live Conversion Card --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="bg-white p-5 sm:p-6 rounded-3xl border border-sand-200 shadow-sm flex flex-col justify-between min-h-[160px] min-w-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="text-[10px] sm:text-xs font-semibold text-gray-400 uppercase tracking-wider block mb-2 truncate"&gt;Quick Converter (NTD ➔ IDR)&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex gap-2 items-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="relative flex-1 min-w-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="absolute left-2.5 top-2 text-[9px] font-bold text-gray-400"&gt;NTD&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;input type="number" id="quick-convert-input" value="100" class="w-full pl-8 pr-1.5 py-1.5 border border-sand-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-sage-500 font-bold bg-white text-gray-700" oninput="calculateQuickConvert()"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;i data-lucide="arrow-right-left" class="w-3.5 h-3.5 text-sage-500 shrink-0"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="relative flex-1 min-w-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="absolute left-2.5 top-2 text-[9px] font-bold text-gray-400"&gt;Rp&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;input type="text" id="quick-convert-output" readonly class="w-full pl-7 pr-1.5 py-1.5 border border-sand-100 bg-sand-50 rounded-xl text-xs text-gray-500 font-semibold focus:outline-none"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="flex items-center justify-between pt-2 border-t border-sand-100 text-[10px] sm:text-[11px] text-gray-400 gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="truncate"&gt;Live exchange rate&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button onclick="fetchExchangeRate()" class="p-1 text-sage-600 hover:text-sage-800 transition shrink-0" title="Refresh exchange rate"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;i data-lucide="refresh-cw" class="w-3.5 h-3.5"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- Dashboard Split Layout --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="grid grid-cols-1 lg:grid-cols-3 gap-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Left panel: Today's Agenda --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="bg-white p-6 rounded-3xl border border-sand-200 shadow-sm lg:col-span-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="flex justify-between items-center mb-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h4 class="font-bold text-base text-sage-800 flex items-center gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;i data-lucide="check-square" class="w-4 h-4 text-sage-500"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>Today's Agenda</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button onclick="switchTab('planner')" class="text-xs font-semibold text-sage-600 hover:text-sage-800 transition flex items-center gap-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>Manage All &lt;i data-lucide="chevron-right" class="w-3.5 h-3.5"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div id="dash-agenda-list" class="space-y-3 max-h-[300px] overflow-y-auto pr-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;!-- Agenda items injected dynamically --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Right panel: Quick Goals Summary --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="bg-white p-6 rounded-3xl border border-sand-200 shadow-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="flex justify-between items-center mb-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h4 class="font-bold text-base text-sage-800 flex items-center gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;i data-lucide="target" class="w-4 h-4 text-sage-500"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>Goals &amp; Milestones</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button onclick="switchTab('goals')" class="text-xs font-semibold text-sage-600 hover:text-sage-800 transition"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>Details</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div id="dash-goals-list" class="space-y-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;!-- Goals dynamic list --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- ============================================= --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- FINANCE TRACKER VIEW --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- ============================================= --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;section id="view-finance" class="hidden space-y-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;header&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h2 class="text-2xl font-bold text-sage-800"&gt;Income &amp; Expense Management&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p class="text-sm text-gray-500"&gt;Track your daily transactions, keep logs, and analyze your budgets in NTD.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- Budget Manager Grid (Split into Budget Controls on Left, Daily/Monthly Quick-Check on Right) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="grid grid-cols-1 lg:grid-cols-2 gap-6"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Left Card: Budget Allocation &amp; Set Limit --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="bg-white p-6 rounded-3xl border border-sand-200 shadow-sm space-y-6 flex flex-col justify-between"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;!-- Monthly Budget progress --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="space-y-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex justify-between items-baseline"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h4 class="font-bold text-sage-800 text-sm"&gt;Monthly Budget Allocation&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="text-right"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="text-xs text-gray-400"&gt;Total Spent:&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span id="fin-total-spent" class="font-bold text-rose-500 ml-1"&gt;NTD 0.00&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;!-- Detailed Percentage Stats --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="w-full bg-sand-100 h-4 rounded-full overflow-hidden relative shadow-inner"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div id="fin-budget-bar" class="bg-sage-500 h-4 rounded-full transition-all duration-500" style="width: 0%"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex justify-between text-xs font-semibold text-gray-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span id="fin-budget-pct-used"&gt;0% Spent&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span id="fin-budget-pct-left"&gt;100% Remaining&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;!-- Set Monthly Limit Box: Located directly underneath budget allocation --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="bg-sand-50 p-5 rounded-2xl border border-sand-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="min-w-0 flex-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h5 class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-1"&gt;Set Monthly Budget Limit (NTD)&lt;/h5&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="text-[11px] text-gray-400"&gt;Define your spending cap to update statistics.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex flex-wrap items-center gap-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="relative"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="absolute left-3 top-2 text-xs font-bold text-gray-400"&gt;NTD&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;input type="number" id="input-monthly-limit" value="15000" class="w-32 pl-12 pr-3 py-1.5 border border-sand-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sage-500 font-bold text-sage-800" onchange="updateMonthlyBudgetLimit(this.value)"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;button onclick="saveBudgetLimit()" class="bg-sage-600 hover:bg-sage-700 text-white px-4 py-1.5 rounded-xl text-xs font-semibold transition shadow-sm shrink-0"&gt;Save Limit&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span id="budget-idr-equivalent" class="text-xs text-gray-500 font-medium block"&gt;≈ Rp 0&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Right Card: NEW Daily &amp; Monthly Expenses Quick-Check Dashboard --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="bg-white p-6 rounded-3xl border border-sand-200 shadow-sm flex flex-col justify-between"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex justify-between items-start mb-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;h4 class="font-bold text-sage-800 text-sm flex items-center gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;i data-lucide="calculator" class="w-4.5 h-4.5 text-sage-500"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>Expenses Quick-Check</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;p class="text-[11px] text-gray-400"&gt;Instantly monitor your daily and monthly outflows&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;button onclick="openExpenseSummaryAnalyzer()" class="text-xs font-bold text-sage-600 hover:text-sage-800 transition bg-sage-50 hover:bg-sage-100 px-3 py-1.5 rounded-xl flex items-center gap-1.5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;i data-lucide="bar-chart-3" class="w-3.5 h-3.5"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>View Analyzer</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;!-- Side-by-side Daily vs Monthly metrics --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="grid grid-cols-2 gap-4 mt-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;!-- Daily outflow card --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="bg-rose-50/40 border border-rose-100/70 p-4 rounded-2xl"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="text-[10px] font-bold text-rose-500 uppercase tracking-wider block"&gt;Spent Today&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="mt-1.5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span id="fin-spent-today" class="text-lg font-extrabold text-rose-700 block"&gt;NTD 0&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span id="fin-spent-today-idr" class="text-xs font-semibold text-rose-500/80 block mt-0.5"&gt;≈ Rp 0&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;!-- Monthly outflow card --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="bg-amber-50/40 border border-amber-100/70 p-4 rounded-2xl"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="text-[10px] font-bold text-amber-600 uppercase tracking-wider block"&gt;Spent This Month&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="mt-1.5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span id="fin-spent-month" class="text-lg font-extrabold text-amber-800 block"&gt;NTD 0&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span id="fin-spent-month-idr" class="text-xs font-semibold text-amber-600/80 block mt-0.5"&gt;≈ Rp 0&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;!-- Healthy spending target recommendation indicator --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="mt-4 pt-3 border-t border-sand-100 flex items-center gap-2.5 text-xs text-gray-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="min-w-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="font-semibold block text-[10px] text-gray-400 uppercase tracking-wide"&gt;Recommended Pace Guidance&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="text-gray-600"&gt;Keep average daily expenses under &lt;strong class="text-sage-800"&gt;NTD 500&lt;/strong&gt;.&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- Form Input + Logs grid --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="grid grid-cols-1 lg:grid-cols-3 gap-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Add Transaction Form --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="bg-white p-6 rounded-3xl border border-sand-200 shadow-sm self-start"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h4 class="font-bold text-base text-sage-800 mb-4 flex items-center gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;i data-lucide="plus-circle" class="w-4 h-4 text-sage-500"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>Record Transaction</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;form id="form-transaction" onsubmit="addTransaction(event)" class="space-y-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;label class="block text-xs font-semibold text-gray-400 mb-1"&gt;Transaction Type&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="grid grid-cols-2 gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;button type="button" id="btn-type-expense" onclick="setTransactionType('expense')" class="py-2 rounded-xl text-xs font-bold border border-rose-200 text-rose-600 bg-rose-50 flex items-center justify-center gap-1 transition"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;i data-lucide="trending-down" class="w-3.5 h-3.5"&gt;&lt;/i&gt; Expense</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;button type="button" id="btn-type-income" onclick="setTransactionType('income')" class="py-2 rounded-xl text-xs font-bold border border-sand-200 text-gray-500 flex items-center justify-center gap-1 transition"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;i data-lucide="trending-up" class="w-3.5 h-3.5"&gt;&lt;/i&gt; Income</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;label class="block text-xs font-semibold text-gray-400 mb-1"&gt;Amount (NTD)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="relative"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="absolute left-3 top-2.5 text-xs text-gray-400 font-bold"&gt;NTD&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;input type="number" id="tx-amount" required placeholder="0" class="w-full pl-12 pr-4 py-2 border border-sand-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sage-500 font-semibold text-gray-800"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;label class="block text-xs font-semibold text-gray-400 mb-1"&gt;Category&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;select id="tx-category" required class="w-full px-3 py-2 border border-sand-200 rounded-xl text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sage-500 text-gray-700"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;!-- Categories dynamically loaded based on type --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;label class="block text-xs font-semibold text-gray-400 mb-1"&gt;Date&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;input type="date" id="tx-date" required class="w-full px-3 py-2 border border-sand-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sage-500 text-gray-700 font-medium"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;label class="block text-xs font-semibold text-gray-400 mb-1"&gt;Note (Optional)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;textarea id="tx-notes" placeholder="e.g., Dinner at Shilin Market" class="w-full px-3 py-2 border border-sand-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sage-500 text-gray-700" rows="2"&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button type="submit" class="w-full bg-sage-600 hover:bg-sage-700 text-white font-semibold py-2.5 rounded-xl text-sm transition shadow-sm flex items-center justify-center gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;i data-lucide="check" class="w-4 h-4"&gt;&lt;/i&gt; Save Transaction</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/form&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Transaction Logs List --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="bg-white p-6 rounded-3xl border border-sand-200 shadow-sm lg:col-span-2 flex flex-col justify-between"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex justify-between items-center mb-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h4 class="font-bold text-base text-sage-800 flex items-center gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;i data-lucide="list" class="w-4 h-4 text-sage-500"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>Cash Flow Logs</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;button onclick="clearAllTransactions()" class="text-xs text-rose-500 hover:text-rose-700 font-semibold flex items-center gap-1 transition"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;i data-lucide="trash-2" class="w-3.5 h-3.5"&gt;&lt;/i&gt; Clear All</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;!-- Filter Tabs --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex gap-2 mb-4 overflow-x-auto pb-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;button onclick="filterTx('all')" id="btn-tx-all" class="px-3 py-1 bg-sage-100 text-sage-800 text-xs font-bold rounded-lg transition-all"&gt;All&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;button onclick="filterTx('expense')" id="btn-tx-expense" class="px-3 py-1 bg-transparent hover:bg-sand-50 text-gray-500 text-xs font-semibold rounded-lg transition-all"&gt;Expenses&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;button onclick="filterTx('income')" id="btn-tx-income" class="px-3 py-1 bg-transparent hover:bg-sand-50 text-gray-500 text-xs font-semibold rounded-lg transition-all"&gt;Incomes&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div id="tx-logs-container" class="space-y-3 max-h-[350px] overflow-y-auto pr-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;!-- Injected dynamically --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="pt-4 border-t border-sand-100 mt-4 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-400 gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span&gt;All conversions use the actual synced currency exchange rate.&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span id="rate-stamp" class="font-bold text-gray-500"&gt;1 NTD = Rp 495.00&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- ============================================= --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- PLANNER (CALENDAR &amp; TO-DO) VIEW --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- ============================================= --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;section id="view-planner" class="hidden space-y-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;header&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h2 class="text-2xl font-bold text-sage-800"&gt;Time-Blocking &amp; Schedule Planner&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p class="text-sm text-gray-500"&gt;Plan out your productivity hours, schedule tasks, and keep track of agendas.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="grid grid-cols-1 lg:grid-cols-3 gap-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Interactive Calendar Container --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="bg-white p-6 rounded-3xl border border-sand-200 shadow-sm lg:col-span-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="flex items-center justify-between mb-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h4 id="calendar-month-year" class="font-bold text-base text-sage-800"&gt;May 2026&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex gap-1.5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;button onclick="changeMonth(-1)" class="p-1.5 rounded-lg border border-sand-200 hover:bg-sand-50 transition"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;i data-lucide="chevron-left" class="w-4 h-4 text-gray-500"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;button onclick="changeMonth(1)" class="p-1.5 rounded-lg border border-sand-200 hover:bg-sand-50 transition"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;i data-lucide="chevron-right" class="w-4 h-4 text-gray-500"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;!-- Calendar Grid --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="grid grid-cols-7 gap-1.5 text-center text-xs font-bold text-gray-400 mb-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span&gt;Sun&lt;/span&gt;&lt;span&gt;Mon&lt;/span&gt;&lt;span&gt;Tue&lt;/span&gt;&lt;span&gt;Wed&lt;/span&gt;&lt;span&gt;Thu&lt;/span&gt;&lt;span&gt;Fri&lt;/span&gt;&lt;span&gt;Sat&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div id="calendar-days-grid" class="grid grid-cols-7 gap-1.5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;!-- Dynamic Calendar cells --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="mt-4 flex flex-wrap gap-4 text-xs text-gray-400"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex items-center gap-1.5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="w-3.5 h-3.5 rounded-lg bg-sage-500 block"&gt;&lt;/span&gt; Selected Day</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex items-center gap-1.5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="w-3.5 h-3.5 rounded-lg bg-amber-100 border border-amber-300 block"&gt;&lt;/span&gt; Has Agenda (Changes Color)</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Right Side: Adding &amp; listing tasks of selected date --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="bg-white p-6 rounded-3xl border border-sand-200 shadow-sm flex flex-col justify-between"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="border-b border-sand-100 pb-3 mb-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="text-xs font-semibold text-gray-400 block uppercase tracking-wider"&gt;Schedule for&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h4 id="planner-selected-date-str" class="font-extrabold text-lg text-sage-800"&gt;May 18, 2026&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;!-- Add Task Mini-Form --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;form id="form-task" onsubmit="addTask(event)" class="space-y-3 mb-5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;input type="text" id="task-title" required placeholder="Describe task / action..." class="w-full px-3 py-2 border border-sand-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-sage-500 text-gray-700"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                            </span></p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="grid grid-cols-2 gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;label class="block text-[10px] text-gray-400 font-semibold mb-1"&gt;Start Time&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;input type="time" id="task-time-start" required class="w-full px-2 py-1.5 border border-sand-200 rounded-xl text-xs focus:outline-none text-gray-700"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;label class="block text-[10px] text-gray-400 font-semibold mb-1"&gt;End Time&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;input type="time" id="task-time-end" required class="w-full px-2 py-1.5 border border-sand-200 rounded-xl text-xs focus:outline-none text-gray-700"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;button type="submit" class="w-full bg-sage-500 hover:bg-sage-600 text-white font-semibold py-1.5 rounded-xl text-xs transition flex items-center justify-center gap-1.5 shadow-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;i data-lucide="plus" class="w-3.5 h-3.5"&gt;&lt;/i&gt; Queue Task</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/form&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h5 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2"&gt;Time-Blocked Tasks&lt;/h5&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div id="planner-tasks-container" class="space-y-2 max-h-[220px] overflow-y-auto pr-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;!-- Tasks list will be generated here --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- ============================================= --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- GOALS TRACKER VIEW --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- ============================================= --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;section id="view-goals" class="hidden space-y-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;header class="flex justify-between items-start gap-4 flex-wrap"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h2 class="text-2xl font-bold text-sage-800"&gt;Financial Goals &amp; Dreams&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-sm text-gray-500"&gt;Plan out major savings goals or items you want to buy, and update savings progress.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button onclick="toggleGoalForm(true)" class="bg-sage-600 hover:bg-sage-700 text-white px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2 shadow-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;i data-lucide="plus" class="w-4 h-4"&gt;&lt;/i&gt; New Dream</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- Inline Add Goal Form Component (Collapsible) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="add-goal-form-wrapper" class="hidden bg-white p-6 rounded-3xl border border-sand-200 shadow-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex justify-between items-center mb-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h4 class="font-bold text-base text-sage-800"&gt;Define a New Goal&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button onclick="toggleGoalForm(false)" class="text-gray-400 hover:text-gray-600"&gt;&lt;i data-lucide="x" class="w-5 h-5"&gt;&lt;/i&gt;&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;form id="form-goal" onsubmit="addGoal(event)" class="grid grid-cols-1 md:grid-cols-4 gap-4 items-end"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;label class="block text-xs font-semibold text-gray-400 mb-1"&gt;Goal Description&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;input type="text" id="goal-title" required placeholder="e.g., Return Flight Ticket" class="w-full px-3 py-2 border border-sand-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sage-500 text-gray-700"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;label class="block text-xs font-semibold text-gray-400 mb-1"&gt;Target Amount (NTD)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;input type="number" id="goal-target" required placeholder="Target NTD" class="w-full px-3 py-2 border border-sand-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sage-500 text-gray-700 font-semibold"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;label class="block text-xs font-semibold text-gray-400 mb-1"&gt;Saved So Far (NTD)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;input type="number" id="goal-current" required placeholder="Initial NTD savings" class="w-full px-3 py-2 border border-sand-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sage-500 text-gray-700 font-semibold"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="flex gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button type="submit" class="flex-1 bg-sage-600 hover:bg-sage-700 text-white font-semibold py-2 rounded-xl text-sm transition shadow-sm"&gt;Add Goal&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button type="button" onclick="toggleGoalForm(false)" class="bg-sand-100 hover:bg-sand-200 text-gray-600 font-semibold py-2 px-3 rounded-xl text-sm transition"&gt;Cancel&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/form&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- Goals Grid Card Structure --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="goals-grid-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Dynamically generated custom goals --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/main&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Global App State</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const state = {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>username: 'Carol',</p>
+<p class="p1"><span class="Apple-converted-space">            </span>currentTab: 'dashboard',</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transactions: [</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ id: '1', type: 'expense', amount: 120, category: 'Food &amp; Drinks', date: '2026-05-18', notes: 'Lunch box at 7-11' },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ id: '2', type: 'expense', amount: 80, category: 'Transportation', date: '2026-05-18', notes: 'EasyCard topup' },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ id: '3', type: 'income', amount: 1500, category: 'Freelance Work', date: '2026-05-15', notes: 'Translation project payout' },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ id: '4', type: 'expense', amount: 6500, category: 'Rent &amp; Housing', date: '2026-05-01', notes: 'Monthly rent billing' }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>],</p>
+<p class="p1"><span class="Apple-converted-space">            </span>tasks: [</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ id: 't1', title: 'Chinese Mandarin HSK Study Session', date: '2026-05-18', startTime: '09:00', endTime: '11:00', completed: false },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ id: 't2', title: 'Groceries shopping at RT-Mart', date: '2026-05-18', startTime: '16:00', endTime: '17:30', completed: true },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ id: 't3', title: 'Review mid-month accounts', date: '2026-05-20', startTime: '20:00', endTime: '21:00', completed: false }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>],</p>
+<p class="p1"><span class="Apple-converted-space">            </span>goals: [</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ id: 'g1', title: 'Flight Ticket home to Jakarta', target: 12000, current: 8000 },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ id: 'g2', title: 'Personal Safety Buffer Fund', target: 50000, current: 25000 },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ id: 'g3', title: 'Metro Foldable Bike', target: 6000, current: 1500 }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>],</p>
+<p class="p1"><span class="Apple-converted-space">            </span>budgetLimit: 15000, // Monthly Limit NTD</p>
+<p class="p1"><span class="Apple-converted-space">            </span>currentTwdToIdrRate: 495.50, // Default fallback exchange rate</p>
+<p class="p1"><span class="Apple-converted-space">            </span>selectedDate: '2026-05-18', // YYYY-MM-DD</p>
+<p class="p1"><span class="Apple-converted-space">            </span>calendarMonth: 4, // May (0-indexed)</p>
+<p class="p1"><span class="Apple-converted-space">            </span>calendarYear: 2026,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>activeTxType: 'expense'</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Transaction Categories</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const categoriesMap = {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>expense: ["Food &amp; Drinks", "Rent &amp; Housing", "Transportation", "Entertainment", "Groceries", "Utilities", "Shopping", "Others"],</p>
+<p class="p1"><span class="Apple-converted-space">            </span>income: ["Salary &amp; Wages", "Freelance Work", "Investments", "Allowance / Gift", "Others"]</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>window.addEventListener('DOMContentLoaded', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Setup default fields</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('tx-date').value = getTodayDateString();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('username-input').value = state.username;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('welcome-username').innerText = state.username;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>formatHeaderDate();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>fetchExchangeRate();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>updateCategoryOptions();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderApp();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>lucide.createIcons();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function getTodayDateString() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return "2026-05-18";<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function formatHeaderDate() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const today = new Date('2026-05-18');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('current-date-string').innerText = today.toLocaleDateString('en-US', options);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Custom Profile Name update</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function handleUsernameChange(val) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const trimmed = val.trim();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (trimmed.length &gt; 0) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>state.username = trimmed;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('welcome-username').innerText = trimmed;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Display premium toast alerts instead of alerts</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function showToast(message, isSuccess = true) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const toast = document.getElementById('toast');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const iconContainer = document.getElementById('toast-icon');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const msgEl = document.getElementById('toast-msg');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>msgEl.innerText = message;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (isSuccess) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>iconContainer.className = "w-8 h-8 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>iconContainer.innerHTML = '&lt;i data-lucide="check" class="w-4 h-4"&gt;&lt;/i&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>iconContainer.className = "w-8 h-8 rounded-lg bg-rose-100 text-rose-600 flex items-center justify-center";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>iconContainer.innerHTML = '&lt;i data-lucide="alert-circle" class="w-4 h-4"&gt;&lt;/i&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>lucide.createIcons();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>toast.classList.remove('translate-y-[-100px]', 'opacity-0', 'pointer-events-none');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>toast.classList.add('translate-y-0', 'opacity-100');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>setTimeout(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>toast.classList.add('translate-y-[-100px]', 'opacity-0', 'pointer-events-none');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>toast.classList.remove('translate-y-0', 'opacity-100');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}, 3000);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Fetch Live rate NTD to IDR</p>
+<p class="p1"><span class="Apple-converted-space">        </span>async function fetchExchangeRate() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const response = await fetch('https://open.er-api.com/v6/latest/TWD');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const data = await response.json();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (data &amp;&amp; data.rates &amp;&amp; data.rates.IDR) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>state.currentTwdToIdrRate = parseFloat(data.rates.IDR);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>showToast("Live exchange rate updated successfully!", true);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} catch (error) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>console.warn("Failed fetching exchange rate. Using default.", error);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>updateRateDisplays();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function updateRateDisplays() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const rateStr = `Rp ${state.currentTwdToIdrRate.toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('sidebar-rate-display').innerText = rateStr;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('rate-stamp').innerText = `1 TWD = ${rateStr}`;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>calculateQuickConvert();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderDashboard();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderFinance();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function calculateQuickConvert() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const ntdInput = parseFloat(document.getElementById('quick-convert-input').value) || 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const calculated = ntdInput * state.currentTwdToIdrRate;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('quick-convert-output').value = calculated.toLocaleString('id-ID', { maximumFractionDigits: 0 });</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Tab Switcher</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function switchTab(tabId) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('view-dashboard').classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('view-finance').classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('view-planner').classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('view-goals').classList.add('hidden');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('nav-dashboard').classList.remove('active-tab');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('nav-finance').classList.remove('active-tab');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('nav-planner').classList.remove('active-tab');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('nav-goals').classList.remove('active-tab');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById(`view-${tabId}`).classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById(`nav-${tabId}`).classList.add('active-tab');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>state.currentTab = tabId;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderApp();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function updateCategoryOptions() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const categorySelect = document.getElementById('tx-category');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>categorySelect.innerHTML = '';</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const list = categoriesMap[state.activeTxType];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>list.forEach(category =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const option = document.createElement('option');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>option.value = category;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>option.textContent = category;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>categorySelect.appendChild(option);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function renderApp() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (state.currentTab === 'dashboard') {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>renderDashboard();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else if (state.currentTab === 'finance') {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>renderFinance();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else if (state.currentTab === 'planner') {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>renderPlanner();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else if (state.currentTab === 'goals') {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>renderGoals();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>lucide.createIcons();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// =============================================</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// DASHBOARD RENDER LOGIC</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// =============================================</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function renderDashboard() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>let totalIncome = 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>let totalExpense = 0;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>state.transactions.forEach(tx =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (tx.type === 'income') totalIncome += tx.amount;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>else totalExpense += tx.amount;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const balance = totalIncome - totalExpense;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const balanceIdr = balance * state.currentTwdToIdrRate;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('dash-balance').innerText = `NTD ${balance.toLocaleString()}`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('dash-balance-idr').innerText = `≈ Rp ${balanceIdr.toLocaleString('id-ID', { maximumFractionDigits: 0 })}`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Calculate daily expenses (for May 18, 2026)</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const todayDateStr = getTodayDateString();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const todayExpenses = state.transactions</p>
+<p class="p1"><span class="Apple-converted-space">                </span>.filter(tx =&gt; tx.type === 'expense' &amp;&amp; tx.date === todayDateStr)</p>
+<p class="p1"><span class="Apple-converted-space">                </span>.reduce((sum, tx) =&gt; sum + tx.amount, 0);</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const todayExpensesIdr = todayExpenses * state.currentTwdToIdrRate;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Calculate monthly expenses (May 2026)</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const currentMonthExpenses = state.transactions</p>
+<p class="p1"><span class="Apple-converted-space">                </span>.filter(tx =&gt; tx.type === 'expense' &amp;&amp; tx.date.startsWith('2026-05'))</p>
+<p class="p1"><span class="Apple-converted-space">                </span>.reduce((sum, tx) =&gt; sum + tx.amount, 0);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const currentMonthExpensesIdr = currentMonthExpenses * state.currentTwdToIdrRate;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Update new spending summary indicators</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('dash-spent-today').innerText = `NTD ${todayExpenses.toLocaleString()}`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('dash-spent-today-idr').innerText = `≈ Rp ${todayExpensesIdr.toLocaleString('id-ID', { maximumFractionDigits: 0 })}`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('dash-spent-month').innerText = `NTD ${currentMonthExpenses.toLocaleString()}`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('dash-spent-month-idr').innerText = `≈ Rp ${currentMonthExpensesIdr.toLocaleString('id-ID', { maximumFractionDigits: 0 })}`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const budgetRemaining = state.budgetLimit - currentMonthExpenses;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const percentageUsed = Math.min((currentMonthExpenses / state.budgetLimit) * 100, 100);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const percentageLeft = Math.max(100 - percentageUsed, 0);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const dashBudgetPercent = document.getElementById('dash-budget-percent');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const dashBudgetBar = document.getElementById('dash-budget-bar');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const dashBudgetBadge = document.getElementById('dash-budget-badge');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>dashBudgetPercent.innerText = `${percentageLeft.toFixed(0)}% Available`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>dashBudgetBar.style.width = `${percentageLeft}%`;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('dash-total-spent').innerText = `Spent: NTD ${currentMonthExpenses.toLocaleString()}`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('dash-budget-total').innerText = `Limit: NTD ${state.budgetLimit.toLocaleString()}`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (percentageUsed &gt; 85) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>dashBudgetBadge.className = "px-2 py-0.5 text-[9px] font-bold uppercase rounded bg-rose-50 text-rose-700 border border-rose-100";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>dashBudgetBadge.innerText = "Critical";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>dashBudgetBar.className = "bg-rose-500 h-2 rounded-full transition-all duration-500";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else if (percentageUsed &gt; 60) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>dashBudgetBadge.className = "px-2 py-0.5 text-[9px] font-bold uppercase rounded bg-amber-50 text-amber-700 border border-amber-100";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>dashBudgetBadge.innerText = "Warning";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>dashBudgetBar.className = "bg-amber-500 h-2 rounded-full transition-all duration-500";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>dashBudgetBadge.className = "px-2 py-0.5 text-[9px] font-bold uppercase rounded bg-emerald-50 text-emerald-700 border border-emerald-100";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>dashBudgetBadge.innerText = "Safe";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>dashBudgetBar.className = "bg-sage-500 h-2 rounded-full transition-all duration-500";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Render Today's tasks (May 18, 2026)</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const todayTasks = state.tasks.filter(t =&gt; t.date === '2026-05-18');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const agendaContainer = document.getElementById('dash-agenda-list');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>agendaContainer.innerHTML = '';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (todayTasks.length === 0) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>agendaContainer.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="text-center py-8 text-gray-400"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;i data-lucide="smile" class="w-8 h-8 mx-auto mb-2 text-gray-300"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="text-xs font-semibold"&gt;No planned tasks for today.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>todayTasks.forEach(task =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const isChecked = task.completed ? 'checked' : '';</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const strikeStyle = task.completed ? 'line-through text-gray-400' : 'text-gray-700';</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const timeRange = `${task.startTime} - ${task.endTime}`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>agendaContainer.innerHTML += `</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex items-center justify-between p-3.5 bg-sand-50 rounded-2xl border border-sand-200 hover:border-sage-200 transition"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="flex items-center gap-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;input type="checkbox" ${isChecked} onchange="toggleTaskStatus('${task.id}')" class="w-4 h-4 rounded text-sage-600 focus:ring-sage-500 border-sand-300"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span class="text-sm font-bold ${strikeStyle}"&gt;${task.title}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span class="text-[10px] block text-gray-400 font-semibold mt-0.5"&gt;${timeRange}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="text-xs px-2.5 py-1 rounded-lg font-bold ${task.completed ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'}"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>${task.completed ? 'Done' : 'Pending'}</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Goals Summary List</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const goalsContainer = document.getElementById('dash-goals-list');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>goalsContainer.innerHTML = '';</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>state.goals.slice(0, 3).forEach(goal =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const percent = Math.min((goal.current / goal.target) * 100, 100);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>goalsContainer.innerHTML += `</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="space-y-1.5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex justify-between text-xs"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="font-bold text-gray-700"&gt;${goal.title}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="font-extrabold text-sage-800"&gt;${percent.toFixed(0)}%&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="w-full bg-sand-100 h-2 rounded-full overflow-hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="bg-sage-500 h-2 rounded-full" style="width: ${percent}%"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Modal Controls &amp; Calculations</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function toggleExpenseModal(show) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const modal = document.getElementById('expense-modal');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const content = document.getElementById('expense-modal-content');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (show) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>modal.classList.remove('opacity-0', 'pointer-events-none');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>content.classList.remove('scale-95');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>content.classList.add('scale-100');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>modal.classList.add('opacity-0', 'pointer-events-none');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>content.classList.remove('scale-100');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>content.classList.add('scale-95');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function openExpenseSummaryAnalyzer() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const rateStr = `Rp ${state.currentTwdToIdrRate.toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('modal-rate-stamp').innerText = `1 NTD = ${rateStr}`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Calculate Today vs Month-to-date</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const todayStr = getTodayDateString();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const todayExpenses = state.transactions</p>
+<p class="p1"><span class="Apple-converted-space">                </span>.filter(tx =&gt; tx.type === 'expense' &amp;&amp; tx.date === todayStr)</p>
+<p class="p1"><span class="Apple-converted-space">                </span>.reduce((sum, tx) =&gt; sum + tx.amount, 0);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const monthExpenses = state.transactions</p>
+<p class="p1"><span class="Apple-converted-space">                </span>.filter(tx =&gt; tx.type === 'expense' &amp;&amp; tx.date.startsWith('2026-05'))</p>
+<p class="p1"><span class="Apple-converted-space">                </span>.reduce((sum, tx) =&gt; sum + tx.amount, 0);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('modal-spent-today').innerText = `NTD ${todayExpenses.toLocaleString()}`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('modal-spent-today-idr').innerText = `≈ Rp ${(todayExpenses * state.currentTwdToIdrRate).toLocaleString('id-ID', { maximumFractionDigits: 0 })}`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('modal-spent-month').innerText = `NTD ${monthExpenses.toLocaleString()}`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('modal-spent-month-idr').innerText = `≈ Rp ${(monthExpenses * state.currentTwdToIdrRate).toLocaleString('id-ID', { maximumFractionDigits: 0 })}`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Populate Daily Breakdown Progress Bars (Chart)</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const dailyMap = {};</p>
+<p class="p1"><span class="Apple-converted-space">            </span>state.transactions.forEach(tx =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (tx.type === 'expense' &amp;&amp; tx.date.startsWith('2026-05')) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>dailyMap[tx.date] = (dailyMap[tx.date] || 0) + tx.amount;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const barsContainer = document.getElementById('modal-chart-bars');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>barsContainer.innerHTML = '';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const sortedDates = Object.keys(dailyMap).sort((a,b) =&gt; b.localeCompare(a));</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const maxSpentOnSingleDay = Math.max(...Object.values(dailyMap), 1);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (sortedDates.length === 0) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>barsContainer.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="text-center py-6 text-gray-400 text-xs"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>No expenses logged for this month yet.</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>sortedDates.forEach(dateStr =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const amount = dailyMap[dateStr];</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const percent = (amount / maxSpentOnSingleDay) * 100;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const dateFormatted = new Date(dateStr).toLocaleDateString('en-US', { month: 'short', day: 'numeric', weekday: 'short' });</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const idrValue = amount * state.currentTwdToIdrRate;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>barsContainer.innerHTML += `</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="space-y-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="flex justify-between text-xs font-semibold"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="text-gray-600"&gt;${dateFormatted}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="text-rose-600 font-bold"&gt;NTD ${amount.toLocaleString()} &lt;span class="text-[10px] text-gray-400 font-medium"&gt;(≈ Rp ${idrValue.toLocaleString('id-ID', { maximumFractionDigits: 0 })})&lt;/span&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="w-full bg-sand-200 h-2.5 rounded-full overflow-hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="bg-rose-500 h-full rounded-full transition-all duration-500" style="width: ${percent}%"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Populate Categories summary list</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const categoryMap = {};</p>
+<p class="p1"><span class="Apple-converted-space">            </span>state.transactions.forEach(tx =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (tx.type === 'expense' &amp;&amp; tx.date.startsWith('2026-05')) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>categoryMap[tx.category] = (categoryMap[tx.category] || 0) + tx.amount;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const categoryContainer = document.getElementById('modal-category-list');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>categoryContainer.innerHTML = '';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const categoriesSorted = Object.entries(categoryMap).sort((a, b) =&gt; b[1] - a[1]);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (categoriesSorted.length === 0) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>categoryContainer.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="text-center py-4 text-gray-400 text-xs"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>No category breakdowns available.</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>categoriesSorted.forEach(([cat, amount]) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const pctOfTotal = (amount / monthExpenses) * 100;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const idrVal = amount * state.currentTwdToIdrRate;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>categoryContainer.innerHTML += `</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex items-center justify-between p-3 bg-sand-50 rounded-xl border border-sand-200"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="min-w-0 flex-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="flex justify-between text-xs font-bold text-gray-700 mb-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span class="truncate"&gt;${cat}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span&gt;${pctOfTotal.toFixed(0)}%&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="w-full bg-sand-200 h-1.5 rounded-full overflow-hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div class="bg-sage-500 h-full rounded-full" style="width: ${pctOfTotal}%"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="text-right ml-4 shrink-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="text-xs font-extrabold text-gray-800"&gt;NTD ${amount.toLocaleString()}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="text-[9px] text-gray-400 block font-semibold"&gt;≈ Rp ${idrVal.toLocaleString('id-ID', { maximumFractionDigits: 0 })}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>toggleExpenseModal(true);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>lucide.createIcons();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// =============================================</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// FINANCE RENDER &amp; LOGIC</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// =============================================</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function setTransactionType(type) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>state.activeTxType = type;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const btnExpense = document.getElementById('btn-type-expense');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const btnIncome = document.getElementById('btn-type-income');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (type === 'expense') {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>btnExpense.className = "py-2 rounded-xl text-xs font-bold border border-rose-200 text-rose-600 bg-rose-50 flex items-center justify-center gap-1 transition";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>btnIncome.className = "py-2 rounded-xl text-xs font-bold border border-sand-200 text-gray-500 flex items-center justify-center gap-1 transition hover:bg-sand-50";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>btnExpense.className = "py-2 rounded-xl text-xs font-bold border border-sand-200 text-gray-500 flex items-center justify-center gap-1 transition hover:bg-sand-50";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>btnIncome.className = "py-2 rounded-xl text-xs font-bold border border-emerald-200 text-emerald-600 bg-emerald-50 flex items-center justify-center gap-1 transition";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>updateCategoryOptions();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>let txFilter = 'all';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function filterTx(filter) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>txFilter = filter;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('btn-tx-all').className = filter === 'all' ? "px-3 py-1 bg-sage-100 text-sage-800 text-xs font-bold rounded-lg transition-all" : "px-3 py-1 bg-transparent hover:bg-sand-50 text-gray-500 text-xs font-semibold rounded-lg transition-all";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('btn-tx-expense').className = filter === 'expense' ? "px-3 py-1 bg-rose-100 text-rose-800 text-xs font-bold rounded-lg transition-all" : "px-3 py-1 bg-transparent hover:bg-sand-50 text-gray-500 text-xs font-semibold rounded-lg transition-all";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('btn-tx-income').className = filter === 'income' ? "px-3 py-1 bg-emerald-100 text-emerald-800 text-xs font-bold rounded-lg transition-all" : "px-3 py-1 bg-transparent hover:bg-sand-50 text-gray-500 text-xs font-semibold rounded-lg transition-all";</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderFinance();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>lucide.createIcons();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function renderFinance() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const currentMonthExpenses = state.transactions</p>
+<p class="p1"><span class="Apple-converted-space">                </span>.filter(tx =&gt; tx.type === 'expense' &amp;&amp; tx.date.startsWith('2026-05'))</p>
+<p class="p1"><span class="Apple-converted-space">                </span>.reduce((sum, tx) =&gt; sum + tx.amount, 0);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('fin-total-spent').innerText = `NTD ${currentMonthExpenses.toLocaleString()}`;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const pctUsed = Math.min((currentMonthExpenses / state.budgetLimit) * 100, 100);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const finBudgetBar = document.getElementById('fin-budget-bar');</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>finBudgetBar.style.width = `${pctUsed}%`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('fin-budget-pct-used').innerText = `${pctUsed.toFixed(0)}% Spent`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('fin-budget-pct-left').innerText = `${Math.max(100 - pctUsed, 0).toFixed(0)}% Remaining`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (pctUsed &gt; 85) finBudgetBar.className = "bg-rose-500 h-4 rounded-full transition-all duration-500";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>else if (pctUsed &gt; 60) finBudgetBar.className = "bg-amber-500 h-4 rounded-full transition-all duration-500";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>else finBudgetBar.className = "bg-sage-500 h-4 rounded-full transition-all duration-500";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('input-monthly-limit').value = state.budgetLimit;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('budget-idr-equivalent').innerText = `≈ Rp ${(state.budgetLimit * state.currentTwdToIdrRate).toLocaleString('id-ID', {maximumFractionDigits: 0})}`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Update newly added finance tab summary fields</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const todayStr = getTodayDateString();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const todayExpenses = state.transactions</p>
+<p class="p1"><span class="Apple-converted-space">                </span>.filter(tx =&gt; tx.type === 'expense' &amp;&amp; tx.date === todayStr)</p>
+<p class="p1"><span class="Apple-converted-space">                </span>.reduce((sum, tx) =&gt; sum + tx.amount, 0);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('fin-spent-today').innerText = `NTD ${todayExpenses.toLocaleString()}`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('fin-spent-today-idr').innerText = `≈ Rp ${(todayExpenses * state.currentTwdToIdrRate).toLocaleString('id-ID', { maximumFractionDigits: 0 })}`;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('fin-spent-month').innerText = `NTD ${currentMonthExpenses.toLocaleString()}`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('fin-spent-month-idr').innerText = `≈ Rp ${(currentMonthExpenses * state.currentTwdToIdrRate).toLocaleString('id-ID', { maximumFractionDigits: 0 })}`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const logsContainer = document.getElementById('tx-logs-container');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>logsContainer.innerHTML = '';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const filteredList = state.transactions.filter(tx =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (txFilter === 'all') return true;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return tx.type === txFilter;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}).sort((a,b) =&gt; new Date(b.date) - new Date(a.date));</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (filteredList.length === 0) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>logsContainer.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="text-center py-12 text-gray-400 border border-dashed border-sand-200 rounded-2xl"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;i data-lucide="alert-circle" class="w-8 h-8 mx-auto mb-2 text-gray-300"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="text-sm font-semibold"&gt;No registered transaction logs.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>filteredList.forEach(tx =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const icon = tx.type === 'income' ? 'trending-up' : 'trending-down';</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const iconBg = tx.type === 'income' ? 'bg-emerald-50 text-emerald-600' : 'bg-rose-50 text-rose-600';</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const amountSign = tx.type === 'income' ? '+' : '-';</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const amountColor = tx.type === 'income' ? 'text-emerald-700' : 'text-rose-700';</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const valueIdr = tx.amount * state.currentTwdToIdrRate;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>logsContainer.innerHTML += `</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex items-center justify-between p-3.5 bg-sand-50 rounded-2xl border border-sand-200 hover:border-sand-300 transition"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="flex items-center gap-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="w-10 h-10 rounded-xl ${iconBg} flex items-center justify-center shrink-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;i data-lucide="${icon}" class="w-5 h-5"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span class="text-sm font-bold text-gray-700 block leading-snug"&gt;${tx.category}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span class="text-[10px] text-gray-400 font-semibold block"&gt;${tx.notes || 'No notes added'} • ${tx.date}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="flex items-center gap-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="text-right"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span class="text-sm font-extrabold ${amountColor}"&gt;${amountSign} NTD ${tx.amount}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span class="text-[10px] text-gray-400 block font-semibold"&gt;≈ Rp ${valueIdr.toLocaleString('id-ID', { maximumFractionDigits: 0 })}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;button onclick="deleteTransaction('${tx.id}')" class="text-gray-300 hover:text-rose-600 transition p-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;i data-lucide="trash" class="w-4 h-4"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function addTransaction(event) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>event.preventDefault();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const amount = parseFloat(document.getElementById('tx-amount').value);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const category = document.getElementById('tx-category').value;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const date = document.getElementById('tx-date').value;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const notes = document.getElementById('tx-notes').value;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!amount || amount &lt;= 0) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>showToast("Transaction amount must exceed 0", false);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const newTx = {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>id: Date.now().toString(),</p>
+<p class="p1"><span class="Apple-converted-space">                </span>type: state.activeTxType,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>amount,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>category,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>date,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>notes</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>state.transactions.push(newTx);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('form-transaction').reset();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('tx-date').value = getTodayDateString();</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>showToast("Successfully logged transaction!");</p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderFinance();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function deleteTransaction(id) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>state.transactions = state.transactions.filter(tx =&gt; tx.id !== id);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>showToast("Transaction removed.");</p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderFinance();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function clearAllTransactions() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>state.transactions = [];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>showToast("All transaction histories purged!");</p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderFinance();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function updateMonthlyBudgetLimit(val) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const numVal = parseFloat(val);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (numVal &gt; 0) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>state.budgetLimit = numVal;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function saveBudgetLimit() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>showToast(`Saved monthly limit as NTD ${state.budgetLimit.toLocaleString()}`);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderFinance();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// =============================================</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// PLANNER RENDER LOGIC (COLORS FOR DATES WITH TASKS)</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// =============================================</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function changeMonth(direction) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>state.calendarMonth += direction;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (state.calendarMonth &lt; 0) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>state.calendarMonth = 11;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>state.calendarYear--;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else if (state.calendarMonth &gt; 11) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>state.calendarMonth = 0;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>state.calendarYear++;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderPlanner();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function renderPlanner() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const months = [</p>
+<p class="p1"><span class="Apple-converted-space">                </span>"January", "February", "March", "April", "May", "June",<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>"July", "August", "September", "October", "November", "December"</p>
+<p class="p1"><span class="Apple-converted-space">            </span>];</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('calendar-month-year').innerText = `${months[state.calendarMonth]} ${state.calendarYear}`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const firstDayIndex = new Date(state.calendarYear, state.calendarMonth, 1).getDay();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const totalDays = new Date(state.calendarYear, state.calendarMonth + 1, 0).getDate();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const daysGrid = document.getElementById('calendar-days-grid');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>daysGrid.innerHTML = '';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>for (let i = 0; i &lt; firstDayIndex; i++) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>daysGrid.innerHTML += `&lt;div class="p-2.5"&gt;&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>for (let day = 1; day &lt;= totalDays; day++) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const dayStr = `${state.calendarYear}-${String(state.calendarMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const isSelected = state.selectedDate === dayStr;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const hasTasks = state.tasks.some(t =&gt; t.date === dayStr);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Highlight background color if task is registered on this day</p>
+<p class="p1"><span class="Apple-converted-space">                </span>let activeClass = "";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (isSelected) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>activeClass = "bg-sage-500 text-white font-extrabold shadow-md scale-105";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} else if (hasTasks) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>activeClass = "bg-amber-100 text-amber-900 font-bold border border-amber-300 hover:bg-amber-200";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>activeClass = "bg-white text-gray-700 hover:bg-sand-50";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>daysGrid.innerHTML += `</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button onclick="selectPlannerDate('${dayStr}')" class="p-2.5 rounded-xl text-xs transition-all duration-200 relative ${activeClass}"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>${day}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const dOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const activeDateObj = new Date(state.selectedDate);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('planner-selected-date-str').innerText = activeDateObj.toLocaleDateString('en-US', dOptions);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderPlannerTasks();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function selectPlannerDate(dateStr) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>state.selectedDate = dateStr;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderPlanner();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function renderPlannerTasks() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const tasksContainer = document.getElementById('planner-tasks-container');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>tasksContainer.innerHTML = '';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const dayTasks = state.tasks.filter(t =&gt; t.date === state.selectedDate)</p>
+<p class="p1"><span class="Apple-converted-space">                </span>.sort((a,b) =&gt; a.startTime.localeCompare(b.startTime));</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (dayTasks.length === 0) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>tasksContainer.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="text-center py-10 text-gray-400"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;i data-lucide="check-check" class="w-8 h-8 mx-auto mb-2 text-gray-300"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="text-xs font-semibold"&gt;Clear slate! No tasks scheduled today.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>dayTasks.forEach(task =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const isChecked = task.completed ? 'checked' : '';</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const strikeStyle = task.completed ? 'line-through text-gray-400 font-semibold' : 'text-gray-700 font-bold';</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const blockBorder = task.completed ? 'border-emerald-200 bg-emerald-50/50' : 'border-sand-200 bg-sand-50';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>tasksContainer.innerHTML += `</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex items-center justify-between p-3 rounded-2xl border ${blockBorder} transition"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="flex items-center gap-2.5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;input type="checkbox" ${isChecked} onchange="toggleTaskStatus('${task.id}')" class="w-4 h-4 rounded text-sage-600 focus:ring-sage-500 border-sand-300"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span class="text-xs ${strikeStyle} block leading-snug"&gt;${task.title}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span class="text-[9px] text-gray-400 font-semibold flex items-center gap-1 mt-0.5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;i data-lucide="clock" class="w-2.5 h-2.5"&gt;&lt;/i&gt; ${task.startTime} - ${task.endTime}</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;button onclick="deleteTask('${task.id}')" class="text-gray-300 hover:text-rose-500 transition p-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;i data-lucide="x" class="w-4 h-4"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>lucide.createIcons();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function addTask(event) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>event.preventDefault();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const title = document.getElementById('task-title').value;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const startTime = document.getElementById('task-time-start').value;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const endTime = document.getElementById('task-time-end').value;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (startTime &gt;= endTime) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>showToast("Start time must precede the end time!", false);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const newTask = {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>id: Date.now().toString(),</p>
+<p class="p1"><span class="Apple-converted-space">                </span>title,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>date: state.selectedDate,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>startTime,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>endTime,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>completed: false</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>state.tasks.push(newTask);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('form-task').reset();</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>showToast("Productivity task saved!");</p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderPlanner();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function toggleTaskStatus(id) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const task = state.tasks.find(t =&gt; t.id === id);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (task) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>task.completed = !task.completed;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>showToast(task.completed ? "Marked as completed!" : "Reverted to pending state.");</p>
+<p class="p1"><span class="Apple-converted-space">                </span>renderApp();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function deleteTask(id) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>state.tasks = state.tasks.filter(t =&gt; t.id !== id);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>showToast("Task removed from plan.");</p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderPlanner();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// =============================================</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// GOALS TRACKER RENDER LOGIC</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// =============================================</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function toggleGoalForm(show) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const form = document.getElementById('add-goal-form-wrapper');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (show) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>form.classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>form.classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function renderGoals() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const goalsContainer = document.getElementById('goals-grid-container');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>goalsContainer.innerHTML = '';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (state.goals.length === 0) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>goalsContainer.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="col-span-full text-center py-16 bg-white rounded-3xl border border-sand-200 text-gray-400"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;i data-lucide="target" class="w-10 h-10 mx-auto mb-3 text-gray-300"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="text-sm font-semibold"&gt;No target goals defined yet.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="text-xs text-gray-400 mt-1"&gt;Add your financial dreams above!&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>state.goals.forEach(goal =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const percentage = Math.min((goal.current / goal.target) * 100, 100);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const remaining = Math.max(goal.target - goal.current, 0);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const remainingIdr = remaining * state.currentTwdToIdrRate;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>goalsContainer.innerHTML += `</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="bg-white p-6 rounded-3xl border border-sand-200 shadow-sm flex flex-col justify-between space-y-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="flex justify-between items-start"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;h4 class="font-bold text-gray-800 text-sm leading-tight"&gt;${goal.title}&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;button onclick="deleteGoal('${goal.id}')" class="text-gray-300 hover:text-rose-500 transition"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;i data-lucide="trash-2" class="w-4 h-4"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="text-[10px] text-gray-400 mt-0.5 block font-semibold"&gt;Target: NTD ${goal.target.toLocaleString()}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;!-- Progress layout --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="space-y-1.5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="flex justify-between text-xs font-bold text-sage-800"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span&gt;Collected&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span&gt;${percentage.toFixed(0)}%&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="w-full bg-sand-100 h-2.5 rounded-full overflow-hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div class="bg-sage-500 h-2.5 rounded-full" style="width: ${percentage}%"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="flex justify-between text-[11px] text-gray-400 font-semibold pt-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span&gt;NTD ${goal.current.toLocaleString()}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span&gt;Left: NTD ${remaining.toLocaleString()}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;!-- Shortage values displaying both NTD and IDR --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="pt-3 border-t border-sand-100 flex flex-col justify-center space-y-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="text-[11px] font-bold text-gray-500 bg-sand-50 p-2 rounded-xl border border-sand-200"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span class="text-gray-400 block text-[9px] uppercase tracking-wider font-semibold"&gt;Remaining Shortage&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span class="text-rose-600 block"&gt;NTD ${remaining.toLocaleString()}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span class="text-rose-500/80 block text-[10px] mt-0.5"&gt;≈ Rp ${remainingIdr.toLocaleString('id-ID', {maximumFractionDigits: 0})}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="flex gap-1.5 justify-end"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;button onclick="adjustGoalProgress('${goal.id}', -500)" class="px-2.5 py-1 border border-sand-200 rounded-lg hover:bg-sand-50 text-[10px] font-extrabold transition"&gt;-500&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;button onclick="adjustGoalProgress('${goal.id}', 500)" class="px-2.5 py-1 bg-sage-500 hover:bg-sage-600 text-white rounded-lg text-[10px] font-extrabold transition shadow-sm"&gt;+500&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>lucide.createIcons();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function addGoal(event) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>event.preventDefault();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const title = document.getElementById('goal-title').value;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const target = parseFloat(document.getElementById('goal-target').value);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const current = parseFloat(document.getElementById('goal-current').value);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (target &lt;= 0) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>showToast("Savings target must exceed 0", false);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const newGoal = {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>id: Date.now().toString(),</p>
+<p class="p1"><span class="Apple-converted-space">                </span>title,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>target,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>current: Math.min(current, target)</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>state.goals.push(newGoal);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('form-goal').reset();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>toggleGoalForm(false);</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>showToast("Dream goal configured!");</p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderGoals();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function adjustGoalProgress(id, amount) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const goal = state.goals.find(g =&gt; g.id === id);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (goal) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>goal.current = Math.max(0, Math.min(goal.current + amount, goal.target));</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (goal.current === goal.target) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>showToast(`🎉 Outstanding! You reached 100% of "${goal.title}"!`);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>showToast(`Updated progress: ${amount &gt; 0 ? '+' : ''}NTD ${amount}`);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>renderGoals();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function deleteGoal(id) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>state.goals = state.goals.filter(g =&gt; g.id !== id);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>showToast("Goal removed.");</p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderGoals();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
